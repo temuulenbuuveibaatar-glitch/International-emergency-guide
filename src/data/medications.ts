@@ -29,7 +29,7 @@ export const medications: Medication[] = [
     rx: false,
     description: "A pain reliever and fever reducer commonly used for mild to moderate pain and fever reduction.",
     dosageForm: ["tablet", "capsule", "liquid", "suppository"],
-    dosage: "Adults: 500-1000mg every 4-6 hours. Maximum 4000mg daily.",
+    dosage: "Adults: 500-1000mg every 4-6 hours, at least 4 hours apart. Maximum 4000mg in 24 hours; less if under 50 kg or with liver risk factors.",
     sideEffects: {
       common: ["Nausea", "Stomach upset"],
       serious: ["Liver damage with overdose", "Severe skin reactions"]
@@ -50,7 +50,7 @@ export const medications: Medication[] = [
       common: ["Stomach upset", "Heartburn", "Dizziness"],
       serious: ["GI bleeding", "Kidney problems", "Heart attack risk"]
     },
-    contraindications: ["Active GI bleeding", "Severe heart failure", "Aspirin allergy"],
+    contraindications: ["Active stomach ulcer or bleeding", "Severe heart failure", "Aspirin or NSAID allergy", "Pregnancy, unless a doctor advises (especially from 20 weeks)"],
     warnings: ["Take with food", "Monitor kidney function in elderly"]
   },
   {
@@ -61,13 +61,13 @@ export const medications: Medication[] = [
     rx: false,
     description: "Used for pain relief, fever reduction, inflammation, and cardiovascular protection.",
     dosageForm: ["tablet", "chewable_tablet", "enteric_coated_tablet"],
-    dosage: "Pain: 325-650mg every 4 hours. Cardioprotection: 81mg daily.",
+    dosage: "Pain: 325-650mg every 4 hours, maximum 4000mg in 24 hours. Suspected heart attack: 150-325mg chewed, if advised. Daily low dose (75-81mg) only on a doctor's advice.",
     interactions: ["Warfarin", "Methotrexate", "ACE inhibitors"],
     sideEffects: {
       common: ["Stomach irritation", "Heartburn", "Nausea"],
       serious: ["GI bleeding", "Reye's syndrome in children", "Hemorrhagic stroke"]
     },
-    contraindications: ["Children with viral infections", "Active bleeding", "Severe asthma"],
+    contraindications: ["Children with viral infections", "Active bleeding", "Allergy to aspirin or other NSAIDs, including asthma made worse by them", "Pregnancy, at pain-relief doses (low dose only if a doctor advises)"],
     warnings: ["Avoid in children under 16", "Monitor for bleeding", "Take daily low-dose aspirin only on a doctor's advice"]
   },
   {
@@ -78,7 +78,7 @@ export const medications: Medication[] = [
     description: "A penicillin antibiotic used to treat various bacterial infections.",
     dosageForm: ["capsule", "tablet", "liquid", "chewable_tablet"],
     dosage: "Only as prescribed. Typical adult prescriptions: 250-500mg every 8 hours or 500-875mg every 12 hours.",
-    interactions: ["Oral contraceptives", "Warfarin", "Methotrexate"],
+    interactions: ["Contraceptive pill: only if vomiting or severe diarrhoea stop it being absorbed", "Warfarin", "Methotrexate"],
     sideEffects: {
       common: ["Diarrhea", "Nausea", "Vomiting", "Rash"],
       serious: ["C. difficile colitis", "Severe allergic reactions", "Stevens-Johnson syndrome"]
@@ -191,7 +191,7 @@ export const medications: Medication[] = [
     name: "Cetirizine",
     category: "antihistamine",
     rx: false,
-    description: "A non-drowsy antihistamine for hay fever, hives and itching. It does not treat anaphylaxis.",
+    description: "A less-drowsy antihistamine for hay fever, hives and itching. It does not treat anaphylaxis.",
     dosageForm: ["tablet", "liquid"],
     dosage: "Adults and children 6 years and over: 10 mg once a day. Do not take more than 10 mg in 24 hours.",
     interactions: ["Alcohol", "Other sedating medicines"],
@@ -361,7 +361,7 @@ export const medications: Medication[] = [
       common: ["Stomach upset", "Heartburn", "Drowsiness", "Dizziness"],
       serious: ["Stomach bleeding", "Kidney problems", "Higher risk of heart attack or stroke"]
     },
-    contraindications: ["Aspirin or NSAID allergy", "Active stomach ulcer or bleeding", "Severe heart failure", "Last 3 months of pregnancy"],
+    contraindications: ["Aspirin or NSAID allergy", "Active stomach ulcer or bleeding", "Severe heart failure", "Pregnancy from 20 weeks, unless a doctor advises"],
     warnings: ["Take with food or milk", "Do not combine with ibuprofen or other NSAIDs", "Do not use for pain for more than 10 days without medical advice"]
   },
   {
@@ -506,7 +506,7 @@ export const medications: Medication[] = [
       serious: ["Severe low blood sugar: confusion, seizure, unconsciousness", "Low potassium"]
     },
     contraindications: ["During an episode of low blood sugar"],
-    warnings: ["Always carry fast-acting sugar", "Treat a hypo with 15 g of fast-acting sugar and recheck after 15 minutes", "Someone unconscious with diabetes: call the emergency number and give nothing by mouth"]
+    warnings: ["Always carry fast-acting sugar", "Treat a hypo with 15-20 g of fast-acting sugar and recheck after 15 minutes", "Someone unconscious with diabetes: call the emergency number and give nothing by mouth"]
   },
   {
     id: "azithromycin",
@@ -537,7 +537,7 @@ export const medications: Medication[] = [
       common: ["Nausea", "Sunburn more easily", "Stomach upset"],
       serious: ["Painful swallowing from a sore in the food pipe", "Severe headache with blurred vision", "Severe or bloody diarrhoea"]
     },
-    contraindications: ["Pregnancy", "Children under 8, except for certain serious infections", "Allergy to tetracycline antibiotics"],
+    contraindications: ["Pregnancy", "Children under 12 (under 8 in the US), except for certain serious infections", "Allergy to tetracycline antibiotics"],
     warnings: ["Stay upright for 30 minutes after each dose", "Use sun protection"]
   },
   {

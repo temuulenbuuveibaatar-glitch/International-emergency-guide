@@ -44,16 +44,15 @@ const treatmentGuidelines: TreatmentGuideline[] = [
     condition: "Hypertension (High Blood Pressure)",
     category: "cardiovascular",
     severity: "moderate",
-    overview: "A chronic condition in which the blood pressure in the arteries is elevated. Diagnostic thresholds differ by guideline: ESC/ESH and WHO use ≥140/90 mmHg; ACC/AHA (2017) uses ≥130/80 mmHg.",
+    overview: "A chronic condition in which the blood pressure in the arteries is elevated. Diagnostic thresholds differ by guideline: ESC/ESH and WHO use ≥140/90 mmHg; ACC/AHA (2017, kept in the 2025 guideline) uses ≥130/80 mmHg.",
     symptoms: [
       "Often asymptomatic",
       "Headaches (particularly in the morning)",
-      "Visual disturbances",
       "Dizziness",
-      "Chest pain"
+      "Chest pain, visual disturbance, severe headache or confusion with very high BP: possible hypertensive emergency, needs urgent assessment"
     ],
     treatment: {
-      firstLine: "Lifestyle modifications (weight reduction, DASH diet, sodium restriction, physical activity). For medications: ACE inhibitors, ARBs, calcium channel blockers, or thiazide diuretics depending on patient characteristics.",
+      firstLine: "Lifestyle modifications (weight reduction, DASH diet, sodium restriction, physical activity). Drugs: ACE inhibitor or ARB, calcium channel blocker, thiazide or thiazide-like diuretic. Most patients with BP ≥140/90 start on a two-drug combination, preferably as a single pill (ACE inhibitor or ARB plus a calcium channel blocker or diuretic). Single-drug start for low-risk grade 1, age ≥85 or frailty. Never combine an ACE inhibitor with an ARB.",
       alternatives: "Beta-blockers, alpha-blockers, combined alpha/beta-blockers, central agonists, or direct vasodilators.",
       nonPharmacological: "Regular exercise, reduce salt intake, maintain healthy weight, limit alcohol, quit smoking, stress management.",
       followUp: "Regular BP monitoring. Follow-up every 3-6 months for controlled hypertension, more frequently for uncontrolled."
@@ -85,7 +84,7 @@ const treatmentGuidelines: TreatmentGuideline[] = [
       "Some medications may affect kidney function",
       "ACE inhibitors and ARBs are contraindicated in pregnancy"
     ],
-    referral: "Refer to specialist for resistant hypertension, suspected secondary causes, or hypertensive emergencies.",
+    referral: "Refer to specialist for resistant hypertension or suspected secondary causes. Hypertensive emergency (very high BP with chest pain, breathlessness, neurological deficit or visual loss) needs immediate emergency department care.",
     resources: [
       {
         title: "American Heart Association - High Blood Pressure",
@@ -111,14 +110,14 @@ const treatmentGuidelines: TreatmentGuideline[] = [
       "Frequent infections"
     ],
     treatment: {
-      firstLine: "Metformin is typically the first-line medication. Target HbA1c < 7.0% for most adults.",
+      firstLine: "Metformin is usually first-line. With cardiovascular disease, heart failure or chronic kidney disease, use an SGLT2 inhibitor and/or GLP-1 receptor agonist with proven benefit regardless of HbA1c. Individualised HbA1c target, < 7.0% (53 mmol/mol) for most adults.",
       alternatives: "SGLT2 inhibitors, GLP-1 receptor agonists, DPP-4 inhibitors, sulfonylureas, thiazolidinediones, or insulin therapy based on patient factors.",
       nonPharmacological: "Healthy diet, regular physical activity, weight management, smoking cessation, regular foot care.",
       followUp: "HbA1c testing every 3-6 months. Annual comprehensive foot exam, eye exam, and kidney function assessment."
     },
     warnings: [
       "Monitor for hypoglycemia, especially with insulin or sulfonylureas",
-      "Metformin should be temporarily discontinued before procedures using contrast dye"
+      "Metformin does not need stopping for contrast if eGFR ≥30 and no acute kidney injury; withhold it for 48 hours if eGFR <30, acute kidney injury or intra-arterial contrast, then recheck kidney function"
     ],
     referral: "Refer to endocrinologist for difficult-to-control diabetes, insulin management challenges, or significant complications."
   },
@@ -134,7 +133,7 @@ const treatmentGuidelines: TreatmentGuideline[] = [
       "Coughing (especially at night)"
     ],
     treatment: {
-      firstLine: "Inhaled corticosteroids (ICS) for persistent asthma. Short-acting beta agonists (SABA) for rescue therapy.",
+      firstLine: "Every adult and adolescent with asthma needs ICS-containing treatment; SABA-only treatment is no longer recommended. Preferred: as-needed low-dose ICS-formoterol as reliever (mild asthma), or as maintenance and reliever therapy (moderate to severe). If a SABA is the reliever, always pair it with regular ICS.",
       alternatives: "Long-acting beta agonists (LABA) in combination with ICS, leukotriene modifiers, long-acting muscarinic antagonists, or biologics for severe asthma.",
       nonPharmacological: "Identify and avoid triggers, proper inhaler technique, allergen avoidance, influenza vaccination.",
       followUp: "Regular assessment of symptom control and lung function. Adjust treatment step-up or step-down as needed."
@@ -160,19 +159,19 @@ const treatmentGuidelines: TreatmentGuideline[] = [
       "Confusion (especially in elderly)"
     ],
     treatment: {
-      firstLine: "Community-acquired pneumonia: Amoxicillin or Doxycycline for outpatients. Add macrolide if atypical pathogens suspected. For hospitalized: respiratory fluoroquinolone or beta-lactam plus macrolide.",
+      firstLine: "Community-acquired pneumonia, outpatients without comorbidities: amoxicillin (or doxycycline). With comorbidities: amoxicillin-clavulanate or a cephalosporin plus a macrolide or doxycycline, or a respiratory fluoroquinolone. Hospitalized: beta-lactam plus macrolide, or a respiratory fluoroquinolone.",
       alternatives: "Based on culture results and antibiotic sensitivity. Consider respiratory fluoroquinolones, cephalosporins, or carbapenems depending on severity and risk factors.",
-      nonPharmacological: "Adequate hydration, rest, fever control. Consider oxygen therapy if saturation <90%.",
+      nonPharmacological: "Adequate hydration, rest, fever control. Give oxygen to keep SpO2 94-98% (88-92% if at risk of hypercapnic respiratory failure, e.g. COPD).",
       followUp: "Clinical reassessment within 48-72 hours. Consider follow-up chest X-ray in 6-12 weeks for select patients."
     },
     medications: [
       {
         name: "Amoxicillin",
         class: "Penicillin Antibiotic",
-        dosing: "Adults: 500 mg three times daily for 5-7 days.",
+        dosing: "Adults: 500 mg three times daily for 5 days in low-severity pneumonia (NICE); 1 g three times daily in the ATS/IDSA outpatient regimen or moderate to high severity.",
         interactions: [
           "Probenecid increases amoxicillin levels",
-          "May reduce effectiveness of oral contraceptives",
+          "Does not reduce the effect of hormonal contraception (only vomiting or severe diarrhoea can stop the pill being absorbed)",
           "Allopurinol increases risk of skin rash"
         ]
       },
@@ -183,7 +182,7 @@ const treatmentGuidelines: TreatmentGuideline[] = [
         interactions: [
           "QT interval prolongation with other QT-prolonging medications",
           "Antacids containing aluminum or magnesium may decrease absorption",
-          "Increased effect when used with statins (risk of myopathy)"
+          "Unlike clarithromycin and erythromycin, azithromycin has no significant statin (myopathy) interaction"
         ]
       }
     ],
@@ -239,7 +238,7 @@ const treatmentGuidelines: TreatmentGuideline[] = [
     ],
     treatment: {
       firstLine: "For uncomplicated cystitis: Nitrofurantoin, Trimethoprim-sulfamethoxazole, or Fosfomycin as first-line options based on local resistance patterns.",
-      alternatives: "Fluoroquinolones or beta-lactams as alternative options. For complicated UTIs: broader spectrum antibiotics based on culture.",
+      alternatives: "Pivmecillinam or oral beta-lactams as alternatives. Avoid fluoroquinolones for uncomplicated cystitis because of serious side effects; use them only when nothing else is suitable. For complicated UTIs: antibiotics guided by culture.",
       nonPharmacological: "Increased fluid intake, urinate frequently, void after sexual intercourse, proper hygiene.",
       followUp: "Symptoms should improve within 48 hours. Consider follow-up urine culture for complicated or recurrent UTIs."
     },
@@ -265,7 +264,7 @@ const treatmentGuidelines: TreatmentGuideline[] = [
     ],
     treatment: {
       firstLine: "Proton pump inhibitors (PPIs) for 4-8 weeks, then lowest effective dose. H2 blockers for mild symptoms.",
-      alternatives: "Prokinetic agents, baclofen, or surgical options (fundoplication) for refractory cases.",
+      alternatives: "For refractory cases with objective evidence of GERD: anti-reflux surgery (fundoplication) or magnetic sphincter augmentation; baclofen only with proven GERD. Prokinetics are not recommended unless gastroparesis is documented.",
       nonPharmacological: "Elevation of head of bed, avoid eating 2-3 hours before lying down, weight loss if overweight, avoid trigger foods/drinks.",
       followUp: "Endoscopy for red flags or persistent symptoms. Consider pH monitoring or manometry in refractory cases."
     },
@@ -291,8 +290,8 @@ const treatmentGuidelines: TreatmentGuideline[] = [
       "Sensory changes or speech difficulties"
     ],
     treatment: {
-      firstLine: "Acute: NSAIDs, triptans, or combination analgesics. Prophylactic: Beta-blockers, anticonvulsants, or CGRP antagonists for frequent migraines.",
-      alternatives: "Ergotamines, neuromodulation devices, onabotulinumtoxinA injections, or novel CGRP monoclonal antibodies.",
+      firstLine: "Acute: NSAIDs, paracetamol, triptans (with an antiemetic if needed), or combination analgesics; gepants if triptans fail or are unsuitable. Preventive: propranolol, topiramate, amitriptyline or CGRP-targeting therapies. Avoid valproate and topiramate in anyone who could become pregnant unless a pregnancy prevention programme is in place.",
+      alternatives: "Ergotamines, neuromodulation devices, onabotulinumtoxinA (chronic migraine only, 15 or more headache days a month), lasmiditan or gepants for acute treatment.",
       nonPharmacological: "Identify and avoid triggers, maintain regular sleep patterns, stress management, regular meals, adequate hydration.",
       followUp: "Regular review of headache diary, medication effectiveness, and side effects. Adjust preventive therapy as needed."
     },
@@ -347,7 +346,7 @@ const treatmentGuidelines: TreatmentGuideline[] = [
       "Suicidal thoughts or attempts"
     ],
     treatment: {
-      firstLine: "SSRIs (e.g., sertraline, escitalopram) are typically first-line pharmacotherapy. Psychotherapy, particularly cognitive-behavioral therapy (CBT).",
+      firstLine: "Less severe depression: psychological therapy first (guided self-help, group CBT or behavioural activation); antidepressants are not routinely offered unless the person prefers them. More severe depression: individual CBT combined with an antidepressant, usually an SSRI (e.g. sertraline, escitalopram).",
       alternatives: "SNRIs, atypical antidepressants, tricyclic antidepressants, MAOIs. For treatment-resistant cases: augmentation with atypical antipsychotics, ketamine, ECT.",
       nonPharmacological: "Regular physical activity, proper sleep hygiene, psychotherapy (CBT, interpersonal therapy), social support, light therapy for seasonal patterns.",
       followUp: "Regular assessment of symptoms, side effects, and suicide risk. Follow up every 1-2 weeks initially, then every 2-4 weeks during first 3 months."
@@ -356,7 +355,7 @@ const treatmentGuidelines: TreatmentGuideline[] = [
       {
         name: "Escitalopram",
         class: "SSRI (Selective Serotonin Reuptake Inhibitor)",
-        dosing: "Initial: 10mg once daily. Therapeutic range: 10-20mg daily.",
+        dosing: "Initial: 10mg once daily. Therapeutic range: 10-20mg daily. Over 65 or with liver impairment: start 5mg, maximum 10mg daily (QT risk).",
         interactions: [
           "Increased risk of serotonin syndrome with other serotonergic drugs",
           "Potential for QT prolongation at higher doses",
@@ -388,7 +387,7 @@ const treatmentGuidelines: TreatmentGuideline[] = [
     ],
     treatment: {
       firstLine: "IMMEDIATE: Epinephrine 0.3-0.5 mg IM (adult) or 0.15 mg IM (child <30kg) in anterolateral thigh. Repeat every 5-15 minutes if needed. Position: lie flat with legs raised if hypotensive or faint; sit up if breathing is difficult; do not stand or walk. Secure airway and give oxygen.",
-      alternatives: "After epinephrine: H1 antihistamines, H2 blockers, and corticosteroids can be given. Bronchodilators for persistent bronchospasm.",
+      alternatives: "After epinephrine: IV fluid bolus for shock; repeat IM epinephrine every 5 minutes and get expert help for an IV epinephrine infusion if there is no response after 2 doses. Oral non-sedating antihistamine for skin symptoms once stable. Corticosteroids are no longer routinely advised. Bronchodilators for persistent bronchospasm.",
       nonPharmacological: "Remove trigger if possible. Lie flat with legs raised if faint; sit up if breathing is difficult; never stand or walk. Maintain airway. Monitor vital signs.",
       followUp: "Observe in hospital according to local protocol, longer after severe reactions or when more than one dose of epinephrine was needed. Prescribe epinephrine auto-injector and provide education on use. Allergy specialist referral."
     },
@@ -436,9 +435,11 @@ const treatmentGuidelines: TreatmentGuideline[] = [
         class: "Conventional synthetic DMARD",
         dosing: "Start 7.5-15mg once weekly, increase by 2.5-5mg every 2-4 weeks to target 15-25mg weekly based on response and tolerance.",
         interactions: [
+          "Trimethoprim or co-trimoxazole: risk of fatal bone-marrow suppression, avoid",
           "NSAIDs may increase methotrexate levels and toxicity",
           "Avoid live vaccines during treatment",
-          "Alcohol increases risk of hepatotoxicity"
+          "Limit alcohol: increases risk of hepatotoxicity",
+          "Always co-prescribe folic acid (at least 5 mg a week)"
         ]
       },
       {
@@ -476,7 +477,7 @@ const treatmentGuidelines: TreatmentGuideline[] = [
       firstLine: "Mild: Topical retinoids and/or benzoyl peroxide. Moderate: Add topical or oral antibiotics. Severe: Consider oral isotretinoin.",
       alternatives: "Topical dapsone, azelaic acid, salicylic acid. For females: Combined oral contraceptives, spironolactone for hormonal acne.",
       nonPharmacological: "Gentle skin cleansing, non-comedogenic moisturizers and cosmetics, avoiding picking or squeezing lesions.",
-      followUp: "Review after 6-8 weeks of treatment initiation, then every 2-3 months to assess response and adjust therapy."
+      followUp: "Review response at 12 weeks. Keep oral antibiotics to the shortest course: review at 3-4 months and usually stop by 6 months, always with a topical retinoid or benzoyl peroxide."
     },
     medications: [
       {
@@ -484,7 +485,7 @@ const treatmentGuidelines: TreatmentGuideline[] = [
         class: "Topical retinoid",
         dosing: "Apply thin layer to affected areas once daily in the evening, starting with lower strength (0.025%) and increasing as tolerated.",
         interactions: [
-          "Avoid concurrent use with benzoyl peroxide as it may inactivate tretinoin",
+          "Do not apply at the same time as benzoyl peroxide (it breaks down conventional tretinoin); apply at different times of day, or use adapalene or a stable fixed combination",
           "Increased photosensitivity; use sunscreen during daytime",
           "Avoid use with other potentially irritating products"
         ]
@@ -525,8 +526,8 @@ const treatmentGuidelines: TreatmentGuideline[] = [
       "Focal neurological deficits"
     ],
     treatment: {
-      firstLine: "IMMEDIATE empiric antibiotics after obtaining cultures (if possible): Adults: Ceftriaxone + Vancomycin ± Ampicillin (if Listeria suspected). Add Dexamethasone (0.15 mg/kg q6h for 2-4 days) before or with first antibiotic dose.",
-      alternatives: "Adjust antibiotics based on culture results, local resistance patterns, and patient factors. Meropenem may be used in penicillin-allergic patients.",
+      firstLine: "IMMEDIATE empiric antibiotics after obtaining cultures (if possible): Adults: Ceftriaxone + Vancomycin (where penicillin-resistant pneumococci are possible); add Ampicillin or amoxicillin if over 50, immunocompromised, pregnant or alcohol-dependent (Listeria risk). Add Dexamethasone (0.15 mg/kg q6h for 2-4 days) before or with first antibiotic dose.",
+      alternatives: "Adjust antibiotics based on culture results, local resistance patterns, and patient factors. Meropenem may be used in non-severe penicillin allergy; for anaphylactic beta-lactam allergy use vancomycin plus moxifloxacin or chloramphenicol, plus co-trimoxazole if Listeria cover is needed.",
       nonPharmacological: "Airway management, neurological monitoring, management of increased intracranial pressure if present, seizure precautions.",
       followUp: "Monitor neurological status, control seizures if present. Audiological assessment after recovery. Educational and neuropsychological assessment for children."
     },
@@ -552,7 +553,7 @@ const treatmentGuidelines: TreatmentGuideline[] = [
     ],
     warnings: [
       "Delay in antibiotic administration increases mortality risk",
-      "Consider imaging before lumbar puncture only if focal neurological signs, seizures, immunocompromise, or altered consciousness",
+      "CT before lumbar puncture only if focal neurological deficit, new seizures, papilledema, reduced consciousness, immunocompromise or known CNS disease; never delay antibiotics for imaging",
       "In suspected meningococcal disease, provide chemoprophylaxis to close contacts"
     ],
     referral: "Emergency hospital admission. Intensive care monitoring for patients with severe presentation, altered consciousness, or neurological deficits."
@@ -573,9 +574,9 @@ const treatmentGuidelines: TreatmentGuideline[] = [
       "Memory impairment and depression"
     ],
     treatment: {
-      firstLine: "Levothyroxine (T4) replacement therapy, starting at 1.6 mcg/kg/day (typically 75-100 mcg daily) in otherwise healthy adults. Lower starting doses in elderly or those with cardiac disease.",
+      firstLine: "Levothyroxine (T4) replacement therapy, starting at 1.6 mcg/kg/day (about 100-125 mcg daily for a 60-80 kg adult) in otherwise healthy adults under 65; 25-50 mcg daily if 65 or older or with heart disease. Lower starting doses in elderly or those with cardiac disease.",
       alternatives: "Combination T4/T3 therapy may be considered in selected patients with persistent symptoms despite normal TSH. Liothyronine (T3) alone rarely used except in myxedema coma.",
-      nonPharmacological: "Take medication consistently, preferably in the morning on empty stomach. Avoid interfering foods (high fiber, soy, coffee) and medications for at least 30-60 minutes after taking levothyroxine.",
+      nonPharmacological: "Take medication consistently, preferably in the morning on empty stomach. Take levothyroxine 30-60 minutes before breakfast and coffee; separate it from calcium, iron, antacids and bile-acid sequestrants by at least 4 hours.",
       followUp: "Check TSH 6-8 weeks after starting treatment or dose change, then annually once stable. Target TSH within normal range (typically 0.4-4.0 mIU/L)."
     },
     medications: [
@@ -613,7 +614,7 @@ const treatmentGuidelines: TreatmentGuideline[] = [
       "Restless legs syndrome"
     ],
     treatment: {
-      firstLine: "Oral iron supplementation (ferrous sulfate 325mg 1-3 times daily) for 3-6 months. Continue supplementation for 2-3 months after normalization of hemoglobin to replenish stores.",
+      firstLine: "Oral iron (ferrous sulfate 200-325mg, about 65mg elemental iron) once daily or on alternate days; more doses a day add side effects without better absorption. Continue for about 3 months after hemoglobin returns to normal to replenish stores.",
       alternatives: "IV iron for malabsorption, intolerance to oral preparations, non-compliance, or ongoing blood loss. Different oral formulations (ferrous gluconate, ferrous fumarate) may be better tolerated.",
       nonPharmacological: "Dietary iron intake (red meat, beans, leafy greens). Vitamin C with meals to enhance iron absorption. Avoid tea, coffee, calcium with iron supplements.",
       followUp: "Check hemoglobin after 2-4 weeks of therapy to confirm response. Investigate underlying cause if no response or recurrence."
@@ -683,7 +684,7 @@ const treatmentGuidelines: TreatmentGuideline[] = [
     ],
     treatment: {
       firstLine: "Hydroxychloroquine for most patients regardless of disease severity. NSAIDs for musculoskeletal symptoms. Glucocorticoids (lowest effective dose) for acute flares or organ-threatening disease.",
-      alternatives: "Immunosuppressives based on organ involvement: Methotrexate or leflunomide for skin/joints, mycophenolate mofetil or cyclophosphamide for renal/CNS involvement. Belimumab for active disease despite standard therapy.",
+      alternatives: "Immunosuppressives based on organ involvement: methotrexate, azathioprine or mycophenolate; mycophenolate or low-dose cyclophosphamide for renal or CNS involvement. Belimumab or anifrolumab for active disease despite standard therapy; belimumab or a calcineurin inhibitor (e.g. voclosporin) added for lupus nephritis.",
       nonPharmacological: "Sun protection (SPF 50+, protective clothing). Regular exercise and balanced diet. Avoid smoking. Adequate rest during flares.",
       followUp: "Regular monitoring of disease activity using validated tools. Laboratory monitoring based on organ involvement and medications. Screen for comorbidities."
     },
@@ -691,11 +692,11 @@ const treatmentGuidelines: TreatmentGuideline[] = [
       {
         name: "Hydroxychloroquine",
         class: "Antimalarial",
-        dosing: "200-400mg daily (not exceeding 5mg/kg/day based on ideal body weight).",
+        dosing: "200-400mg daily (not exceeding 5mg/kg/day based on actual body weight).",
         interactions: [
           "QT prolongation with other QT-prolonging medications",
           "Increased risk of hypoglycemia with antidiabetic agents",
-          "Reduced efficacy of CYP2D6 substrates"
+          "May increase levels of CYP2D6 substrates (e.g. metoprolol)"
         ]
       }
     ],

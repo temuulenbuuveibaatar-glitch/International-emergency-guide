@@ -32,7 +32,7 @@ const protocolSteps: Record<string, Step[]> = {
     },
     {
       title: "Call for Help",
-      description: "Call {{num}} immediately or have someone else do it. Ask for an AED if one is nearby. If alone with a phone, put it on speaker. Don't leave the person to get help.",
+      description: "Call {{num}} immediately or have someone else do it. Ask for an AED if one is nearby. If alone with a phone, put it on speaker and stay with the person. If you have no phone, go and call {{num}} first, then come back.",
       important: true,
       duration: "30 seconds",
       tips: ["Speaker phone allows continued CPR", "AED is crucial for survival", "Every second counts"]
@@ -134,7 +134,7 @@ const protocolSteps: Record<string, Step[]> = {
     },
     {
       title: "Arms - Check for Weakness",
-      description: "Ask to raise both arms overhead for 10 seconds with palms up, eyes closed. Look for arm drift, inability to lift one arm, or weakness.",
+      description: "Ask them to hold both arms straight out in front for 10 seconds, palms up, eyes closed. Look for one arm drifting down, inability to lift one arm, or weakness.",
       important: true,
       duration: "30 seconds",
       tips: ["One-sided weakness is classic", "Compare both sides", "May be subtle initially"]
@@ -385,13 +385,13 @@ const protocolSteps: Record<string, Step[]> = {
       description: "Watch for signs of another seizure. If seizures follow one another without full recovery in between, call {{num}} immediately - this is a medical emergency.",
       important: true,
       duration: "Until fully recovered",
-      tips: ["Repeated seizures = emergency", "Stay with them", "Full recovery between seizures is expected"]
+      tips: ["Repeated seizures = emergency", "Stay with them", "No full recovery between seizures = emergency"]
     }
   ],
   "anaphylaxis-2025": [
     {
       title: "Recognize Anaphylaxis Signs",
-      description: "Look for: hives/swelling, difficulty breathing, throat tightness, rapid pulse, dizziness, nausea. Symptoms develop within minutes of exposure.",
+      description: "Look for: hives/swelling, difficulty breathing, throat tightness, rapid pulse, dizziness, nausea. Symptoms usually develop within minutes of exposure, but can take up to a few hours.",
       important: true,
       duration: "Immediate recognition",
       tips: ["Can progress rapidly", "May start with mild symptoms", "Known allergies increase risk"]
@@ -473,7 +473,7 @@ const protocolSteps: Record<string, Step[]> = {
     },
     {
       title: "For Low Blood Sugar (Conscious)",
-      description: "Give 15g fast-acting sugar: 3-4 glucose tablets, half a cup (4oz) of fruit juice, or 1 tablespoon of honey. Wait 15 minutes; if still unwell, repeat. Then give a snack or meal.",
+      description: "If they are awake and able to swallow, give 15-20g fast-acting sugar: 3-4 glucose tablets, half a cup (4oz) of fruit juice, or 1 tablespoon of honey. Wait 15 minutes; if still unwell, repeat, and call {{num}} if they don't improve. Then give a snack or meal.",
       important: true,
       duration: "15-30 minutes",
       tips: ["15g rule", "Fast-acting sugar", "Follow with a snack"]
@@ -612,7 +612,7 @@ const protocolSteps: Record<string, Step[]> = {
     },
     {
       title: "Monitor and Position",
-      description: "If awake and no neck injury is suspected, let them rest with head and shoulders slightly raised. If unresponsive but breathing, use the recovery position. Watch for vomiting and changes in alertness.",
+      description: "If awake and no neck injury is suspected, let them rest with head and shoulders slightly raised. If unresponsive but breathing, keep them still and support the head; roll them onto their side as one unit only if they vomit or the airway is at risk. Watch for vomiting and changes in alertness.",
       important: true,
       duration: "Until EMS arrives",
       tips: ["Head slightly raised if safe", "Monitor alertness", "Watch for vomiting"]
@@ -649,7 +649,7 @@ const protocolSteps: Record<string, Step[]> = {
     },
     {
       title: "Monitor for Complications",
-      description: "Watch for seizures, vomiting, loss of consciousness. If unresponsive but breathing, use the recovery position; if not breathing normally, start CPR. Stop cold-water immersion once they are clearly improving or when medical help takes over.",
+      description: "Watch for seizures, vomiting, loss of consciousness. If unresponsive but breathing, use the recovery position; if not breathing normally, start CPR. Without a thermometer, stop cold-water immersion after 15 minutes or once confusion clears, whichever comes first.",
       important: true,
       duration: "Until recovery",
       tips: ["Watch for seizures", "Be ready for CPR", "Stay with them"]
@@ -702,7 +702,7 @@ const protocolSteps: Record<string, Step[]> = {
     },
     {
       title: "Call {{num}} Immediately",
-      description: "Call {{num}}. Say the person is unresponsive and not breathing normally. In many places, laws protect people who call for help during an overdose.",
+      description: "Call {{num}}. Say whether the person is unresponsive and whether they are breathing normally. In many places, laws protect people who call for help during an overdose.",
       important: true,
       duration: "1-2 minutes",
       tips: ["Call first", "Put the phone on speaker", "Stay with the person"]
@@ -790,7 +790,7 @@ const protocolSteps: Record<string, Step[]> = {
     },
     {
       title: "Position Appropriately",
-      description: "Help them lie down flat. If there is no injury to the legs, hips or back, you may raise their legs. If unresponsive but breathing: recovery position. If breathing is difficult: let them sit half-upright.",
+      description: "Help them lie down flat. If there is no sign of injury and it does not cause pain, you may raise their legs. If unresponsive but breathing: recovery position. If breathing is difficult: let them sit half-upright.",
       important: true,
       duration: "Throughout care",
       tips: ["Lie them down", "Position depends on injury", "Half-sitting if breathing is hard"]
@@ -859,7 +859,7 @@ const protocolWarnings: Record<string, string[]> = {
     "Never put anything in the person's mouth during seizure",
     "Don't restrain or hold down the person",
     "Call {{num}} for seizures lasting more than 5 minutes",
-    "Don't give water or medication until fully conscious"
+    "Don't give food, drink or tablets until fully alert - give rescue medicine only if it is in their care plan"
   ],
   "anaphylaxis-2025": [
     "Use adrenaline (epinephrine) immediately - don't wait for symptoms to worsen",
@@ -871,10 +871,10 @@ const protocolWarnings: Record<string, string[]> = {
     "Handle person very gently - rough movements can cause cardiac arrest",
     "Don't rewarm extremities first - warm the core",
     "Don't give alcohol or caffeine",
-    "Don't use direct heat sources (heating pads, fires)"
+    "Don't use hot heat sources, and wrap warm packs - never put them directly on the skin"
   ],
   "diabetic-emergency-2025": [
-    "Don't give insulin unless trained and it's prescribed to patient",
+    "Never give insulin yourself - they may take their own only if alert and able to manage it",
     "Don't give anything by mouth if person is unconscious",
     "If unsure whether sugar is high or low and they are conscious, treat as low",
     "Call {{num}} for an unconscious diabetic emergency"
@@ -882,11 +882,11 @@ const protocolWarnings: Record<string, string[]> = {
   "trauma-assessment-2025": [
     "Don't move person unless in immediate danger",
     "Keep the head still if a spinal injury is possible - but an open airway comes first",
-    "Work through the steps in order: airway, breathing, circulation",
+    "Stop life-threatening bleeding at once, then work through airway, breathing, circulation",
     "Control severe bleeding before moving on"
   ],
   "spinal-injury-2025": [
-    "Never move person with suspected spinal injury unless in immediate danger",
+    "Don't move someone with a suspected spinal injury unless they are in danger or their airway is at risk",
     "No cervical collars or improvised neck braces - keep the head still by hand",
     "Turning someone safely needs several people - get help",
     "Any numbness or weakness needs an ambulance - call {{num}}"
@@ -919,17 +919,17 @@ const protocolWarnings: Record<string, string[]> = {
     "Never induce vomiting unless specifically told to by a poison centre or doctor",
     "Don't give activated charcoal unless directed by professionals",
     "Don't try to neutralize poisons with household substances",
-    "Always bring poison container to hospital for identification"
+    "Always bring the poison container or a photo of its label to hospital"
   ],
   "shock-2025": [
     "Shock is always life-threatening - call {{num}} immediately",
     "Don't give anything by mouth to person in shock",
     "Control bleeding first before treating for shock",
-    "Don't raise the legs if there is an injury to the legs, hips or spine"
+    "Don't raise the legs if there is any sign of injury or if it causes pain"
   ],
   "pediatric-emergencies-2025": [
     "Children can't be treated like small adults - different physiology",
-    "Don't give adult medications without weight-based dosing",
+    "Only give children medicines made for children, at the dose on the pack",
     "Children deteriorate quickly - early intervention critical",
     "Keep parents calm to keep child calm"
   ],
@@ -999,7 +999,7 @@ const protocolNotes: Record<string, string[]> = {
   "stroke-befast-2025": [
     "BE-FAST adds Balance and Eyes to the older FAST check",
     "Go to a hospital that treats stroke if one is available",
-    "Clot-dissolving treatment can be given up to 4.5 hours after onset, and clot removal up to 24 hours in selected patients - the sooner the better",
+    "Clot-dissolving treatment is usually given within 4.5 hours of onset (up to 9 hours in selected patients), and clot removal up to 24 hours in selected patients - the sooner the better",
     "Even minor or passing symptoms need emergency assessment"
   ],
   "bleeding-control-2025": [
@@ -1111,7 +1111,7 @@ const protocolNotes: Record<string, string[]> = {
   ],
   "childbirth-2025": [
     "Most deliveries are normal and uncomplicated",
-    "Baby's head is largest part - once delivered, rest follows easily",
+    "Baby's head is largest part - once delivered, the rest usually follows quickly",
     "A cord around the neck is common and usually manageable",
     "Immediate skin-to-skin contact helps temperature regulation"
   ],
@@ -1130,7 +1130,7 @@ const protocolNotes: Record<string, string[]> = {
   "eye-injury-2025": [
     "Chemical burns require immediate and prolonged irrigation",
     "Sympathetic movement means both eyes move together",
-    "Time is critical in chemical burns - don't delay for transport",
+    "Time is critical in chemical burns - start flushing at once, don't wait for transport",
     "Even minor eye injuries can cause significant vision loss"
   ],
   "dental-emergency-2025": [
@@ -1238,7 +1238,7 @@ const quickTips: Record<string, string[]> = {
   "heat-illness-2025": [
     "Cold water up to the neck cools fastest",
     "Any confusion in the heat = call {{num}}",
-    "Keep cooling until help takes over"
+    "Cool for 15 minutes or until confusion clears"
   ],
   "drowning-2025": [
     "Reach or throw before going",
@@ -1497,7 +1497,7 @@ const comprehensiveProtocols: Record<string, Step[]> = {
   "dental-emergency-2025": [
     {
       title: "Tooth Avulsion (Knocked Out)",
-      description: "Find tooth, handle by crown only (don't touch root). If dirty, rinse gently with milk or saline. Try to reinsert in socket if possible. If not, store in milk or saliva.",
+      description: "Find tooth, handle by crown only (don't touch root). If dirty, rinse gently with milk or saline. If it is an adult tooth, try to reinsert it in the socket. If not, store in milk or saliva.",
       important: true,
       duration: "Immediate action needed",
       tips: ["Handle crown only", "Rinse with milk", "Reinsert or store properly"]
@@ -1511,7 +1511,7 @@ const comprehensiveProtocols: Record<string, Step[]> = {
     },
     {
       title: "Control Oral Bleeding",
-      description: "Rinse mouth gently to remove clots and debris. Apply direct pressure with gauze or clean cloth. Have person bite down on gauze for 10-15 minutes.",
+      description: "Rinse mouth gently to remove debris, without disturbing clots. Apply direct pressure with gauze or clean cloth. Have person bite down on gauze for 10-15 minutes.",
       important: true,
       duration: "Until bleeding stops",
       tips: ["Gentle rinse first", "Direct pressure", "Bite on gauze"]
@@ -1608,7 +1608,7 @@ const comprehensiveProtocols: Record<string, Step[]> = {
   "fire-safety-equipment-2025": [
     {
       title: "Fire Extinguisher Types",
-      description: "Class A: ordinary combustibles (wood, paper). Class B: flammable liquids (gas, oil). Class C: electrical fires. Class D: metals. Class K: cooking oils. ABC extinguishers handle most fires. These are US letters; other countries label some classes differently, so read the label on the extinguisher.",
+      description: "Class A: ordinary combustibles (wood, paper). Class B: flammable liquids (gasoline/petrol, paint, solvents). Class C: electrical fires. Class D: metals. Class K: cooking oils. ABC extinguishers handle most fires. These are US letters; other countries label some classes differently, so read the label on the extinguisher.",
       important: true,
       duration: "Know before emergency",
       tips: ["ABC handles most fires", "Match type to fire", "Wrong type can spread fire"]

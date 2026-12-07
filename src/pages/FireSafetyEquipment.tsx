@@ -58,7 +58,7 @@ const equipmentItems: EquipmentItem[] = [
       "Interconnected alarms let everyone hear a warning from any room",
       "Alarms with strobe lights or bed shakers are available for people who are deaf or hard of hearing",
       "Never remove the battery to stop nuisance alarms. Move the alarm or fix the cause instead",
-      "When an alarm sounds, get out first, then investigate from outside",
+      "When an alarm sounds, get out, stay out and call the fire service from outside",
     ],
   },
   {

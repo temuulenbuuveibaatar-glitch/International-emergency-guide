@@ -23,6 +23,7 @@ type Urgency = "emergency" | "urgent" | "non-urgent";
  * A group of warning signs to act on. Not a diagnosis.
  * `callOn`: any one of these symptoms is enough to show the group.
  * `signs`: two or more of these together show the group.
+ * `requires`: when set, a `signs` match also needs at least one of these.
  * `{num}` in text is replaced with the selected country's emergency number.
  */
 type WarningGroup = {
@@ -31,6 +32,7 @@ type WarningGroup = {
   urgency: Urgency;
   callOn?: string[];
   signs: string[];
+  requires?: string[];
   about: string;
   actions: string[];
   redFlags: string[];
@@ -46,7 +48,7 @@ const symptoms: Symptom[] = [
   { id: "severe_headache", name: "Sudden severe headache", group: "neurological", critical: true, description: "Sudden headache, the worst ever, reaching full strength within about a minute" },
   { id: "confusion", name: "Sudden confusion or drowsiness", group: "neurological", critical: true, description: "Newly confused, disoriented, or very hard to wake" },
   { id: "seizure", name: "Seizure", group: "neurological", critical: true, description: "Uncontrolled jerking of the body, or sudden staring and loss of awareness" },
-  { id: "vision_changes", name: "Sudden vision changes", group: "neurological", description: "Sudden loss of vision, blurred or double vision" },
+  { id: "vision_changes", name: "Sudden vision changes", group: "neurological", critical: true, description: "Sudden loss of vision, blurred or double vision" },
   { id: "dizziness", name: "Dizziness or loss of balance", group: "neurological", description: "Spinning feeling, unsteady, or trouble walking" },
   { id: "neck_stiffness", name: "Stiff neck", group: "neurological", description: "Painful to bend the head forward" },
   { id: "headache", name: "Headache", group: "neurological", description: "Pain in the head that came on gradually" },
@@ -63,7 +65,7 @@ const symptoms: Symptom[] = [
   { id: "severe_breathing_difficulty", name: "Severe trouble breathing", group: "respiratory", critical: true, description: "Too breathless to speak in full sentences" },
   { id: "shortness_of_breath", name: "Short of breath", group: "respiratory", critical: true, description: "Struggling to breathe or cannot catch their breath" },
   { id: "blue_lips", name: "Blue or grey lips", group: "respiratory", critical: true, description: "Lips, tongue or fingertips turning blue or grey" },
-  { id: "cough_blood", name: "Coughing up blood", group: "respiratory", critical: true, description: "Blood in what they cough up" },
+  { id: "cough_blood", name: "Coughing up blood", group: "respiratory", critical: true, description: "More than a few streaks of blood, or any blood with breathlessness or chest pain" },
   { id: "wheezing", name: "Wheezing", group: "respiratory", description: "Whistling sound when breathing" },
   { id: "fast_deep_breathing", name: "Fast, deep breathing", group: "respiratory", description: "Breathing deeply and quickly while resting" },
 
@@ -117,7 +119,7 @@ const groups: WarningGroup[] = [
       "Call {num} now.",
       "Press firmly on the wound with a clean cloth or your hands, and keep pressing.",
       "Do not lift the cloth to check. If blood soaks through, add more on top and keep pressing.",
-      "If you are trained and have a tourniquet, use it for arm or leg bleeding that pressure does not stop.",
+      "If you have a tourniquet, use it straight away for life-threatening arm or leg bleeding. Do not wait to see if pressure works.",
     ],
     redFlags: ["Blood spurting or soaking through dressings", "Pale, cold, clammy skin", "Confusion or drowsiness"],
     protocol: "bleeding-control-2025",
@@ -126,7 +128,7 @@ const groups: WarningGroup[] = [
     id: "stroke",
     name: "Stroke warning signs",
     urgency: "emergency",
-    callOn: ["facial_drooping", "arm_weakness", "difficulty_speaking"],
+    callOn: ["facial_drooping", "arm_weakness", "difficulty_speaking", "vision_changes", "confusion"],
     signs: ["facial_drooping", "arm_weakness", "difficulty_speaking", "vision_changes", "dizziness", "severe_headache", "confusion"],
     about: "A stroke happens when blood supply to part of the brain is cut off. Treatment works best the sooner it starts.",
     actions: [
@@ -185,9 +187,9 @@ const groups: WarningGroup[] = [
   },
   {
     id: "asthma",
-    name: "Severe asthma attack",
+    name: "Severe breathing difficulty",
     urgency: "emergency",
-    callOn: ["severe_breathing_difficulty", "blue_lips"],
+    callOn: ["severe_breathing_difficulty", "shortness_of_breath", "blue_lips"],
     signs: ["severe_breathing_difficulty", "shortness_of_breath", "wheezing", "blue_lips"],
     about: "Breathing that is too hard to speak through is an emergency, whatever the cause.",
     actions: [
@@ -214,7 +216,7 @@ const groups: WarningGroup[] = [
       "Move hard or sharp objects away and cushion their head.",
       "Do not hold them down and do not put anything in their mouth.",
       "Time the seizure. When it stops, put them in the recovery position.",
-      "Call {num} if any red flag below applies.",
+      "Call {num} unless you know they have epilepsy and this is their usual seizure. Always call if any red flag below applies.",
     ],
     redFlags: [
       "Seizure lasts more than 5 minutes, or another one starts",
@@ -229,7 +231,7 @@ const groups: WarningGroup[] = [
     name: "Sudden severe headache",
     urgency: "emergency",
     callOn: ["severe_headache"],
-    signs: ["severe_headache", "headache", "neck_stiffness", "confusion", "vision_changes", "nausea_vomiting"],
+    signs: ["severe_headache", "headache", "neck_stiffness", "confusion", "vision_changes"],
     about: "A sudden, explosive headache can be a sign of bleeding in the brain. It needs emergency care, not painkillers at home.",
     actions: [
       "Call {num} now if the headache came on suddenly and is the worst ever.",
@@ -247,8 +249,9 @@ const groups: WarningGroup[] = [
     id: "meningitis",
     name: "Meningitis or sepsis warning signs",
     urgency: "emergency",
-    callOn: ["rash_not_fading"],
-    signs: ["high_fever", "fever", "neck_stiffness", "headache", "severe_headache", "confusion", "rash_not_fading", "nausea_vomiting"],
+    callOn: ["rash_not_fading", "confusion"],
+    signs: ["high_fever", "fever", "neck_stiffness", "severe_headache", "confusion", "rash_not_fading"],
+    requires: ["neck_stiffness", "severe_headache", "confusion", "rash_not_fading"],
     about: "Meningitis and sepsis can get worse within hours. Do not wait for a rash to appear.",
     actions: [
       "Call {num} now, or go to the emergency department immediately.",
@@ -265,6 +268,7 @@ const groups: WarningGroup[] = [
     id: "pulmonary_embolism",
     name: "Blood clot in the lung warning signs",
     urgency: "emergency",
+    callOn: ["cough_blood"],
     signs: ["chest_pain", "shortness_of_breath", "severe_breathing_difficulty", "cough_blood", "fainting", "leg_swelling", "palpitations"],
     about: "A clot that travels to the lungs causes sudden breathlessness and chest pain.",
     actions: [
@@ -287,10 +291,41 @@ const groups: WarningGroup[] = [
     about: "Blood in vomit or black stools can mean bleeding in the stomach or bowel.",
     actions: [
       "Call {num} now if they are vomiting blood, feel faint, or look pale and clammy.",
-      "Black stools on their own: get urgent medical care today.",
       "Do not give food, drink or painkillers such as aspirin or ibuprofen.",
     ],
     redFlags: ["Vomiting blood or coffee-ground material", "Fainting or dizziness when standing", "Pale, cold, clammy skin"],
+  },
+  {
+    id: "black_stools",
+    name: "Black, tarry stools",
+    urgency: "urgent",
+    callOn: ["black_stools"],
+    signs: [],
+    about: "Black, sticky stools can be a sign of bleeding in the stomach. Iron tablets can also turn stools black.",
+    actions: [
+      "Get urgent medical advice today.",
+      "Call {num} if they also have belly pain, feel faint or vomit blood.",
+      "Do not give painkillers such as aspirin or ibuprofen.",
+    ],
+    redFlags: ["Belly pain", "Feeling faint or dizzy when standing", "Vomiting blood or coffee-ground material"],
+  },
+  {
+    id: "severe_belly_pain",
+    name: "Sudden severe belly pain",
+    urgency: "emergency",
+    callOn: ["severe_abdominal_pain"],
+    signs: [],
+    about: "Belly pain that starts suddenly and is severe needs emergency care.",
+    actions: [
+      "Call {num} now.",
+      "Do not eat or drink anything.",
+      "Do not drive yourself to hospital.",
+    ],
+    redFlags: [
+      "Hard, rigid belly, or pain spreading across the whole belly",
+      "Vomiting blood or black stools",
+      "Feeling faint, or pale, cold, clammy skin",
+    ],
   },
   {
     id: "appendicitis",
@@ -304,7 +339,7 @@ const groups: WarningGroup[] = [
       "Call {num} if the pain is severe, spreading, or they are very unwell.",
     ],
     redFlags: [
-      "Pain that starts around the belly button and moves to the lower right",
+      "Confusion, blotchy or paler than usual skin, or difficulty breathing",
       "Pain worse when moving, coughing or pressing on the belly",
       "Pain spreading across the whole belly, or a hard, rigid belly",
     ],
@@ -314,6 +349,7 @@ const groups: WarningGroup[] = [
     name: "High blood sugar emergency (diabetic ketoacidosis)",
     urgency: "emergency",
     signs: ["excessive_thirst", "fast_deep_breathing", "nausea_vomiting", "abdominal_pain", "confusion", "fatigue", "dehydration"],
+    requires: ["excessive_thirst", "fast_deep_breathing"],
     about: "Happens mostly in people with diabetes, sometimes before diabetes has been diagnosed.",
     actions: [
       "Call {num} if they are vomiting, breathing fast and deep, confused or drowsy.",
@@ -336,6 +372,7 @@ const groups: WarningGroup[] = [
     signs: [],
     about: "Cooling the burn quickly limits the damage.",
     actions: [
+      "Call {num} or go to the emergency department.",
       "Cool the burn under cool running water for 20 minutes.",
       "Remove clothing and jewellery near the burn, unless stuck to the skin.",
       "Cover loosely with cling film or a clean non-fluffy cloth. Keep the person warm.",
@@ -359,13 +396,13 @@ const groups: WarningGroup[] = [
       "Drink small, frequent sips of water or oral rehydration solution.",
       "Rest. Eat when you feel able to.",
       "Wash hands often to avoid spreading it.",
+      "Get medical advice today if signs of dehydration do not improve, they cannot keep fluids down, there is blood in diarrhoea, vomiting lasts over 2 days or diarrhoea over 7 days, or it is a baby under 12 months.",
     ],
     redFlags: [
-      "Signs of dehydration: very little urine, very dry mouth, dizzy when standing",
-      "Blood in vomit or stools",
-      "Severe belly pain",
-      "Vomiting for more than 2 days or diarrhoea for more than 7 days",
-      "A baby, an older adult, or someone with another serious illness",
+      "Vomiting blood, vomit like coffee grounds, or green vomit",
+      "Sudden, severe belly pain or a sudden, severe headache",
+      "Stiff neck and pain when looking at bright lights",
+      "Confused, or blue, grey, pale or blotchy skin or lips",
     ],
   },
 ];
@@ -384,6 +421,7 @@ const byId = new Map(symptoms.map((s) => [s.id, s]));
 
 function matches(g: WarningGroup, selected: Set<string>) {
   if (g.callOn?.some((id) => selected.has(id))) return true;
+  if (g.requires && !g.requires.some((id) => selected.has(id))) return false;
   return g.signs.filter((id) => selected.has(id)).length >= 2;
 }
 
