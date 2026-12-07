@@ -110,7 +110,7 @@ const treatmentGuidelines: TreatmentGuideline[] = [
       "Frequent infections"
     ],
     treatment: {
-      firstLine: "Metformin is usually first-line. With cardiovascular disease, heart failure or chronic kidney disease, use an SGLT2 inhibitor and/or GLP-1 receptor agonist with proven benefit regardless of HbA1c. Individualised HbA1c target, < 7.0% (53 mmol/mol) for most adults.",
+      firstLine: "Metformin is usually first-line. With cardiovascular disease, heart failure or chronic kidney disease, use an SGLT2 inhibitor and/or GLP-1 receptor agonist with proven benefit regardless of HbA1c. Individualized HbA1c target, < 7.0% (53 mmol/mol) for most adults.",
       alternatives: "SGLT2 inhibitors, GLP-1 receptor agonists, DPP-4 inhibitors, sulfonylureas, thiazolidinediones, or insulin therapy based on patient factors.",
       nonPharmacological: "Healthy diet, regular physical activity, weight management, smoking cessation, regular foot care.",
       followUp: "HbA1c testing every 3-6 months. Annual comprehensive foot exam, eye exam, and kidney function assessment."
@@ -171,7 +171,7 @@ const treatmentGuidelines: TreatmentGuideline[] = [
         dosing: "Adults: 500 mg three times daily for 5 days in low-severity pneumonia (NICE); 1 g three times daily in the ATS/IDSA outpatient regimen or moderate to high severity.",
         interactions: [
           "Probenecid increases amoxicillin levels",
-          "Does not reduce the effect of hormonal contraception (only vomiting or severe diarrhoea can stop the pill being absorbed)",
+          "Does not reduce the effect of hormonal contraception (only vomiting or severe diarrhea can stop the pill being absorbed)",
           "Allopurinol increases risk of skin rash"
         ]
       },
@@ -290,7 +290,7 @@ const treatmentGuidelines: TreatmentGuideline[] = [
       "Sensory changes or speech difficulties"
     ],
     treatment: {
-      firstLine: "Acute: NSAIDs, paracetamol, triptans (with an antiemetic if needed), or combination analgesics; gepants if triptans fail or are unsuitable. Preventive: propranolol, topiramate, amitriptyline or CGRP-targeting therapies. Avoid valproate and topiramate in anyone who could become pregnant unless a pregnancy prevention programme is in place.",
+      firstLine: "Acute: NSAIDs, paracetamol, triptans (with an antiemetic if needed), or combination analgesics; gepants if triptans fail or are unsuitable. Preventive: propranolol, topiramate, amitriptyline or CGRP-targeting therapies. Avoid valproate and topiramate in anyone who could become pregnant unless a pregnancy prevention program is in place.",
       alternatives: "Ergotamines, neuromodulation devices, onabotulinumtoxinA (chronic migraine only, 15 or more headache days a month), lasmiditan or gepants for acute treatment.",
       nonPharmacological: "Identify and avoid triggers, maintain regular sleep patterns, stress management, regular meals, adequate hydration.",
       followUp: "Regular review of headache diary, medication effectiveness, and side effects. Adjust preventive therapy as needed."
@@ -346,7 +346,7 @@ const treatmentGuidelines: TreatmentGuideline[] = [
       "Suicidal thoughts or attempts"
     ],
     treatment: {
-      firstLine: "Less severe depression: psychological therapy first (guided self-help, group CBT or behavioural activation); antidepressants are not routinely offered unless the person prefers them. More severe depression: individual CBT combined with an antidepressant, usually an SSRI (e.g. sertraline, escitalopram).",
+      firstLine: "Less severe depression: psychological therapy first (guided self-help, group CBT or behavioral activation); antidepressants are not routinely offered unless the person prefers them. More severe depression: individual CBT combined with an antidepressant, usually an SSRI (e.g. sertraline, escitalopram).",
       alternatives: "SNRIs, atypical antidepressants, tricyclic antidepressants, MAOIs. For treatment-resistant cases: augmentation with atypical antipsychotics, ketamine, ECT.",
       nonPharmacological: "Regular physical activity, proper sleep hygiene, psychotherapy (CBT, interpersonal therapy), social support, light therapy for seasonal patterns.",
       followUp: "Regular assessment of symptoms, side effects, and suicide risk. Follow up every 1-2 weeks initially, then every 2-4 weeks during first 3 months."

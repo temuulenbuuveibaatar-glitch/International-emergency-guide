@@ -78,7 +78,7 @@ export const medications: Medication[] = [
     description: "A penicillin antibiotic used to treat various bacterial infections.",
     dosageForm: ["capsule", "tablet", "liquid", "chewable_tablet"],
     dosage: "Only as prescribed. Typical adult prescriptions: 250-500mg every 8 hours or 500-875mg every 12 hours.",
-    interactions: ["Contraceptive pill: only if vomiting or severe diarrhoea stop it being absorbed", "Warfarin", "Methotrexate"],
+    interactions: ["Contraceptive pill: only if vomiting or severe diarrhea stop it being absorbed", "Warfarin", "Methotrexate"],
     sideEffects: {
       common: ["Diarrhea", "Nausea", "Vomiting", "Rash"],
       serious: ["C. difficile colitis", "Severe allergic reactions", "Stevens-Johnson syndrome"]
@@ -158,7 +158,7 @@ export const medications: Medication[] = [
     genericName: "Dextrose",
     category: "emergency",
     rx: false,
-    description: "Fast sugar for low blood sugar (hypoglycaemia) in someone who is awake and able to swallow.",
+    description: "Fast sugar for low blood sugar (hypoglycemia) in someone who is awake and able to swallow.",
     dosageForm: ["chewable_tablet", "gel"],
     dosage: "Give 15-20 g of glucose. Recheck after 15 minutes and repeat if still below 4 mmol/L (70 mg/dL) or still unwell. Then give a snack with longer-lasting carbohydrate.",
     sideEffects: {
@@ -240,7 +240,7 @@ export const medications: Medication[] = [
     genericName: "ORS",
     category: "gastro",
     rx: false,
-    description: "Replaces water and salts lost through diarrhoea or vomiting. The WHO recommends it as the first treatment for dehydration from diarrhoea.",
+    description: "Replaces water and salts lost through diarrhea or vomiting. The WHO recommends it as the first treatment for dehydration from diarrhea.",
     dosageForm: ["powder"],
     dosage: "Mix exactly as the packet says with clean drinking water. Adults: drink about 200-400 ml after each loose stool. Children: follow the packet or a doctor's advice. Sip slowly if vomiting.",
     sideEffects: {
@@ -255,7 +255,7 @@ export const medications: Medication[] = [
     name: "Loperamide",
     category: "gastro",
     rx: false,
-    description: "Slows diarrhoea. It does not treat the cause.",
+    description: "Slows diarrhea. It does not treat the cause.",
     dosageForm: ["capsule", "tablet"],
     dosage: "Adults: 4 mg first, then 2 mg after each loose stool. Do not take more than 8 mg in 24 hours unless a doctor tells you to. Stop after 2 days if not better.",
     interactions: ["Quinidine", "Ritonavir", "Other medicines that affect heart rhythm"],
@@ -263,7 +263,7 @@ export const medications: Medication[] = [
       common: ["Constipation", "Stomach cramps", "Dizziness"],
       serious: ["Irregular heartbeat or fainting at high doses", "Swollen, painful abdomen"]
     },
-    contraindications: ["Blood in the stool or high fever", "Children under 12 unless a doctor advises it", "After antibiotics with severe diarrhoea"],
+    contraindications: ["Blood in the stool or high fever", "Children under 12 unless a doctor advises it", "After antibiotics with severe diarrhea"],
     warnings: ["Keep drinking fluids or ORS", "Never take more than the label says"]
   },
   {
@@ -276,8 +276,8 @@ export const medications: Medication[] = [
     dosage: "Heartburn: 20 mg once a day before breakfast for 14 days. Do not use for more than 14 days, or more than one course every 4 months, without a doctor.",
     interactions: ["Clopidogrel", "Methotrexate", "Warfarin"],
     sideEffects: {
-      common: ["Headache", "Diarrhoea", "Nausea", "Stomach pain"],
-      serious: ["Severe watery diarrhoea", "Low magnesium with long-term use"]
+      common: ["Headache", "Diarrhea", "Nausea", "Stomach pain"],
+      serious: ["Severe watery diarrhea", "Low magnesium with long-term use"]
     },
     contraindications: ["Allergy to omeprazole or similar medicines"],
     warnings: ["Chest pain with sweating or breathlessness is not heartburn: call the emergency number", "See a doctor for trouble swallowing, vomiting blood or black stools"]
@@ -288,12 +288,12 @@ export const medications: Medication[] = [
     name: "Metformin",
     category: "diabetes",
     rx: true,
-    description: "The usual first medicine for type 2 diabetes. Lowers blood sugar without usually causing hypoglycaemia on its own.",
+    description: "The usual first medicine for type 2 diabetes. Lowers blood sugar without usually causing hypoglycemia on its own.",
     dosageForm: ["tablet"],
     dosage: "Only as prescribed. Typical: start 500 mg once or twice a day with meals; usual maximum 2000 mg a day.",
     interactions: ["Alcohol", "Iodinated contrast dye", "Some diuretics"],
     sideEffects: {
-      common: ["Nausea", "Diarrhoea", "Stomach upset", "Metallic taste"],
+      common: ["Nausea", "Diarrhea", "Stomach upset", "Metallic taste"],
       serious: ["Lactic acidosis (rare): fast breathing, muscle pain, drowsiness", "Low vitamin B12 with long-term use"]
     },
     contraindications: ["Severe kidney disease", "Metabolic acidosis"],
@@ -325,7 +325,7 @@ export const medications: Medication[] = [
     dosage: "Only as prescribed. Typical: 10-80 mg once a day.",
     interactions: ["Clarithromycin", "Ciclosporin", "Large amounts of grapefruit juice"],
     sideEffects: {
-      common: ["Muscle aches", "Joint pain", "Diarrhoea", "Nausea"],
+      common: ["Muscle aches", "Joint pain", "Diarrhea", "Nausea"],
       serious: ["Severe muscle pain or weakness with dark urine", "Yellow skin or eyes"]
     },
     contraindications: ["Active liver disease", "Pregnancy", "Breastfeeding"],
@@ -372,7 +372,7 @@ export const medications: Medication[] = [
     description: "A non-drowsy antihistamine for hay fever and hives.",
     dosageForm: ["tablet"],
     dosage: "Adults and children 12 and over: 180 mg once a day, or 60 mg twice a day. Swallow with water.",
-    interactions: ["Antacids with aluminium or magnesium: take 2 hours apart", "Fruit juice (grapefruit, orange, apple) lowers how much is absorbed"],
+    interactions: ["Antacids with aluminum or magnesium: take 2 hours apart", "Fruit juice (grapefruit, orange, apple) lowers how much is absorbed"],
     sideEffects: {
       common: ["Headache", "Nausea", "Dizziness"],
       serious: ["Severe allergic reaction"]
@@ -405,7 +405,7 @@ export const medications: Medication[] = [
     dosageForm: ["tablet"],
     dosage: "Heartburn: adults 10-20 mg once or twice a day. Maximum 40 mg in 24 hours without a prescription. Do not use for more than 14 days without medical advice.",
     sideEffects: {
-      common: ["Headache", "Constipation", "Diarrhoea", "Dizziness"],
+      common: ["Headache", "Constipation", "Diarrhea", "Dizziness"],
       serious: ["Confusion in older adults or people with kidney disease", "Irregular heartbeat (rare)"]
     },
     contraindications: ["Allergy to famotidine or similar acid reducers"],
@@ -437,7 +437,7 @@ export const medications: Medication[] = [
     dosage: "75 mg once a day. A single loading dose of 300-600 mg may be given in hospital.",
     interactions: ["Omeprazole and esomeprazole (make it work less well)", "Warfarin and other blood thinners", "NSAIDs", "SSRI antidepressants"],
     sideEffects: {
-      common: ["Bruising", "Nosebleeds", "Diarrhoea"],
+      common: ["Bruising", "Nosebleeds", "Diarrhea"],
       serious: ["Severe bleeding", "Black or bloody stools", "A rare blood disorder (TTP): fever, purple spots, confusion"]
     },
     contraindications: ["Active bleeding, such as a bleeding ulcer or bleeding in the brain", "Severe liver disease"],
@@ -516,10 +516,10 @@ export const medications: Medication[] = [
     description: "A macrolide antibiotic used for some chest, ear, throat, skin and sexually transmitted infections.",
     dosageForm: ["tablet", "capsule", "liquid"],
     dosage: "A common adult course: 500 mg once a day for 3 days, or 500 mg on day 1 then 250 mg on days 2-5. Other infections use other doses.",
-    interactions: ["Antacids with aluminium or magnesium: take apart", "Medicines that affect heart rhythm (QT interval)", "Warfarin"],
+    interactions: ["Antacids with aluminum or magnesium: take apart", "Medicines that affect heart rhythm (QT interval)", "Warfarin"],
     sideEffects: {
-      common: ["Diarrhoea", "Nausea", "Stomach pain"],
-      serious: ["Irregular heartbeat", "Severe or bloody diarrhoea", "Liver problems: yellow skin or eyes", "Severe skin reactions"]
+      common: ["Diarrhea", "Nausea", "Stomach pain"],
+      serious: ["Irregular heartbeat", "Severe or bloody diarrhea", "Liver problems: yellow skin or eyes", "Severe skin reactions"]
     },
     contraindications: ["Allergy to macrolide antibiotics", "Liver problems after taking azithromycin before"],
     warnings: ["Finish the course as prescribed", "Antibiotics do not work against colds or flu"]
@@ -535,7 +535,7 @@ export const medications: Medication[] = [
     interactions: ["Antacids, calcium, iron and zinc: take 2-3 hours apart", "Large amounts of milk", "Warfarin", "Isotretinoin"],
     sideEffects: {
       common: ["Nausea", "Sunburn more easily", "Stomach upset"],
-      serious: ["Painful swallowing from a sore in the food pipe", "Severe headache with blurred vision", "Severe or bloody diarrhoea"]
+      serious: ["Painful swallowing from a sore in the food pipe", "Severe headache with blurred vision", "Severe or bloody diarrhea"]
     },
     contraindications: ["Pregnancy", "Children under 12 (under 8 in the US), except for certain serious infections", "Allergy to tetracycline antibiotics"],
     warnings: ["Stay upright for 30 minutes after each dose", "Use sun protection"]
@@ -550,10 +550,10 @@ export const medications: Medication[] = [
     dosage: "Adults and teenagers 15 and over: 10 mg once a day in the evening. Children take lower doses.",
     sideEffects: {
       common: ["Headache", "Stomach pain", "Upper respiratory infection"],
-      serious: ["Mood or behaviour changes: agitation, bad dreams, depression, thoughts of suicide", "Severe allergic reaction"]
+      serious: ["Mood or behavior changes: agitation, bad dreams, depression, thoughts of suicide", "Severe allergic reaction"]
     },
     contraindications: ["Known allergy to montelukast"],
-    warnings: ["It does not treat a sudden asthma attack: use the reliever inhaler", "Tell a doctor at once about any change in mood or behaviour"]
+    warnings: ["It does not treat a sudden asthma attack: use the reliever inhaler", "Tell a doctor at once about any change in mood or behavior"]
   },
   {
     id: "beclometasone",
@@ -581,7 +581,7 @@ export const medications: Medication[] = [
     dosage: "Adults: usually 25-50 mg once a day to start, adjusted by the doctor up to 200 mg.",
     interactions: ["MAO inhibitors: never together, and at least 14 days apart", "Other serotonin medicines: tramadol, triptans, St John's wort", "Blood thinners and NSAIDs (more bleeding)", "Linezolid"],
     sideEffects: {
-      common: ["Nausea", "Diarrhoea", "Trouble sleeping", "Sweating", "Sexual problems"],
+      common: ["Nausea", "Diarrhea", "Trouble sleeping", "Sweating", "Sexual problems"],
       serious: ["Thoughts of self-harm, especially under 25 and in the first weeks", "Serotonin syndrome: agitation, fever, muscle twitching", "Unusual bleeding", "Low sodium in older adults: confusion, headache"]
     },
     contraindications: ["Taking an MAO inhibitor now or in the last 14 days", "Taking pimozide"],
@@ -594,12 +594,12 @@ export const medications: Medication[] = [
     rx: false,
     description: "Binds some swallowed poisons in the gut so less is absorbed. Only useful for certain poisons and only soon after they were swallowed.",
     dosageForm: ["powder", "liquid"],
-    dosage: "Only on advice from a poison centre or doctor. Adults usually 50 g as a single dose, best within 1 hour of swallowing the poison.",
+    dosage: "Only on advice from a poison center or doctor. Adults usually 50 g as a single dose, best within 1 hour of swallowing the poison.",
     sideEffects: {
       common: ["Black stools", "Vomiting", "Constipation"],
       serious: ["Breathing it into the lungs if the person vomits or is drowsy", "Bowel blockage"]
     },
     contraindications: ["A drowsy or unconscious person who cannot protect their airway", "Corrosives (acids, alkalis)", "Petrol, kerosene and other hydrocarbons", "Alcohol, iron or lithium poisoning: it does not bind them"],
-    warnings: ["Call the poison centre or emergency number first", "Do not make the person vomit"]
+    warnings: ["Call the poison center or emergency number first", "Do not make the person vomit"]
   }
 ];

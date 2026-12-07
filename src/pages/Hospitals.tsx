@@ -4,6 +4,7 @@ import { useTx } from "@/lib/tx";
 import { Search, LocateFixed, Navigation, Phone, Globe, MapPinned, Clock } from "lucide-react";
 import { hospitals, type Hospital } from "@/data/hospitals";
 import { useCountry } from "@/data/emergencyNumbers";
+import CountryPicker from "@/components/CountryPicker";
 
 // Haversine distance in km.
 const km = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => {
@@ -79,13 +80,10 @@ export default function Hospitals() {
           <span className="sr-only">{t("v2.searchHospitals", "Search hospitals")}</span>
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("v2.searchHospitalsPh", "Hospital or city")} className="flex-1 bg-transparent outline-none" />
         </label>
-        <label className="h-12 rounded-full border border-border bg-card px-4 flex items-center">
-          <span className="sr-only">{t("v2.country", "Country")}</span>
-          <select value={country} onChange={(e) => setCountryFilter(e.target.value)} className="bg-transparent outline-none h-full">
-            <option value="all">{t("v2.allCountries", "All countries")}</option>
-            {countryNames.map((c) => <option key={c} value={c}>{tx(c)}</option>)}
-          </select>
-        </label>
+        <div className="flex items-center [&_button]:h-12">
+          <CountryPicker label={t("v2.country", "Country")} value={country} onChange={setCountryFilter} align="right"
+            options={[{ value: "all", label: t("v2.allCountries", "All countries") }, ...countryNames.map((c) => ({ value: c, label: tx(c) }))]} />
+        </div>
       </div>
 
       <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3 mt-4">

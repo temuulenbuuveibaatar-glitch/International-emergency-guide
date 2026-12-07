@@ -64,7 +64,7 @@ const symptoms: Symptom[] = [
   // Breathing
   { id: "severe_breathing_difficulty", name: "Severe trouble breathing", group: "respiratory", critical: true, description: "Too breathless to speak in full sentences" },
   { id: "shortness_of_breath", name: "Short of breath", group: "respiratory", critical: true, description: "Struggling to breathe or cannot catch their breath" },
-  { id: "blue_lips", name: "Blue or grey lips", group: "respiratory", critical: true, description: "Lips, tongue or fingertips turning blue or grey" },
+  { id: "blue_lips", name: "Blue or gray lips", group: "respiratory", critical: true, description: "Lips, tongue or fingertips turning blue or gray" },
   { id: "cough_blood", name: "Coughing up blood", group: "respiratory", critical: true, description: "More than a few streaks of blood, or any blood with breathlessness or chest pain" },
   { id: "wheezing", name: "Wheezing", group: "respiratory", description: "Whistling sound when breathing" },
   { id: "fast_deep_breathing", name: "Fast, deep breathing", group: "respiratory", description: "Breathing deeply and quickly while resting" },
@@ -75,7 +75,7 @@ const symptoms: Symptom[] = [
   { id: "abdominal_pain", name: "Belly pain", group: "gastrointestinal", description: "Pain or cramps in the belly" },
   { id: "black_stools", name: "Black, tarry stools", group: "gastrointestinal", description: "Black, sticky poo (not explained by iron tablets)" },
   { id: "nausea_vomiting", name: "Nausea or vomiting", group: "gastrointestinal", description: "Feeling sick or throwing up" },
-  { id: "diarrhea", name: "Diarrhoea", group: "gastrointestinal", description: "Loose, watery stools" },
+  { id: "diarrhea", name: "Diarrhea", group: "gastrointestinal", description: "Loose, watery stools" },
 
   // Skin
   { id: "severe_allergic_reaction", name: "Swelling of face, lips or throat", group: "skin", critical: true, description: "Rapid swelling, often after food, a sting or a medicine" },
@@ -102,10 +102,10 @@ const groups: WarningGroup[] = [
     actions: [
       "Call {num} now and put the phone on speaker.",
       "Check breathing for no more than 10 seconds.",
-      "Not breathing normally: start CPR. Push hard and fast in the centre of the chest, 100 to 120 times a minute. Send someone for an AED.",
+      "Not breathing normally: start CPR. Push hard and fast in the center of the chest, 100 to 120 times a minute. Send someone for an AED.",
       "Breathing normally: put them in the recovery position and keep checking their breathing.",
     ],
-    redFlags: ["No response to voice or touch", "Not breathing, or only gasping", "Blue or grey lips"],
+    redFlags: ["No response to voice or touch", "Not breathing, or only gasping", "Blue or gray lips"],
     protocol: "cpr-2025",
   },
   {
@@ -199,7 +199,7 @@ const groups: WarningGroup[] = [
     ],
     redFlags: [
       "Too breathless to speak, eat or sleep",
-      "Blue or grey lips or fingertips",
+      "Blue or gray lips or fingertips",
       "Reliever inhaler not helping",
       "Drowsy, confused or exhausted",
     ],
@@ -374,7 +374,7 @@ const groups: WarningGroup[] = [
     actions: [
       "Call {num} or go to the emergency department.",
       "Cool the burn under cool running water for 20 minutes.",
-      "Remove clothing and jewellery near the burn, unless stuck to the skin.",
+      "Remove clothing and jewelry near the burn, unless stuck to the skin.",
       "Cover loosely with cling film or a clean non-fluffy cloth. Keep the person warm.",
       "Do not use ice, creams, butter or toothpaste.",
     ],
@@ -387,8 +387,46 @@ const groups: WarningGroup[] = [
     protocol: "burns-2025",
   },
   {
+    id: "fever",
+    name: "Fever",
+    urgency: "non-urgent",
+    callOn: ["fever", "high_fever"],
+    signs: [],
+    about: "A raised temperature is usually the body fighting an infection and often gets better within a few days.",
+    actions: [
+      "Rest and drink plenty of fluids.",
+      "Paracetamol or ibuprofen can ease discomfort. Follow the dose on the pack.",
+      "Get medical advice today if the fever lasts more than 3 days, they feel very unwell or have a weak immune system, or it is a baby under 3 months with a temperature of 38 °C or higher.",
+    ],
+    redFlags: [
+      "Confused, very drowsy or hard to wake",
+      "Rash that does not fade when a glass is pressed on it",
+      "Stiff neck, or pain when looking at bright lights",
+      "Difficulty breathing, or blue, gray, pale or blotchy skin or lips",
+      "A seizure",
+    ],
+  },
+  {
+    id: "headache_common",
+    name: "Headache",
+    urgency: "non-urgent",
+    callOn: ["headache"],
+    signs: [],
+    about: "Most headaches are not serious and get better with rest, fluids and simple painkillers.",
+    actions: [
+      "Rest, drink fluids and try paracetamol or ibuprofen. Follow the dose on the pack.",
+      "Get medical advice today if it keeps getting worse, does not improve with painkillers, comes with vomiting, or keeps coming back.",
+    ],
+    redFlags: [
+      "Sudden, severe headache, the worst ever",
+      "Headache after a head injury",
+      "Weakness, confusion, slurred speech or vision loss",
+      "Stiff neck, fever or a rash that does not fade",
+    ],
+  },
+  {
     id: "gastro",
-    name: "Vomiting and diarrhoea",
+    name: "Vomiting and diarrhea",
     urgency: "non-urgent",
     signs: ["diarrhea", "nausea_vomiting", "abdominal_pain", "fever", "dehydration"],
     about: "Usually a stomach bug that gets better by itself. The main risk is dehydration.",
@@ -396,13 +434,13 @@ const groups: WarningGroup[] = [
       "Drink small, frequent sips of water or oral rehydration solution.",
       "Rest. Eat when you feel able to.",
       "Wash hands often to avoid spreading it.",
-      "Get medical advice today if signs of dehydration do not improve, they cannot keep fluids down, there is blood in diarrhoea, vomiting lasts over 2 days or diarrhoea over 7 days, or it is a baby under 12 months.",
+      "Get medical advice today if signs of dehydration do not improve, they cannot keep fluids down, there is blood in diarrhea, vomiting lasts over 2 days or diarrhea over 7 days, or it is a baby under 12 months.",
     ],
     redFlags: [
       "Vomiting blood, vomit like coffee grounds, or green vomit",
       "Sudden, severe belly pain or a sudden, severe headache",
       "Stiff neck and pain when looking at bright lights",
-      "Confused, or blue, grey, pale or blotchy skin or lips",
+      "Confused, or blue, gray, pale or blotchy skin or lips",
     ],
   },
 ];
@@ -468,7 +506,7 @@ export default function SymptomChecker() {
     <section className="container mx-auto px-5 pt-10 md:pt-16">
       <p className="eyebrow text-primary fade-in">{t("v2.symEyebrow", "Warning signs, not a diagnosis")}</p>
       <h1 className="font-display font-extrabold uppercase text-[clamp(34px,8vw,120px)] leading-[0.9] [overflow-wrap:anywhere] [hyphens:auto] mt-3">
-        <span className="line-mask"><span>{t("nav.symptoms", "Symptom checker")}</span></span>
+        {t("nav.symptoms", "Symptom checker")}
       </h1>
       <p className="fade-in mt-6 max-w-2xl text-lg text-muted-foreground" style={{ "--d": "200ms" } as CSSProperties}>
         {t("v2.symLead", "Tick what you notice. You will see the warning signs to act on and what to do next.")}
@@ -533,7 +571,7 @@ export default function SymptomChecker() {
             ))}
           </div>
 
-          <div className="sticky bottom-28 xl:bottom-6 z-20 mt-8 flex flex-wrap gap-2 justify-start xl:justify-end xl:pr-20">
+          <div className="sticky bottom-[92px] xl:bottom-0 z-20 mt-8 -mx-5 px-5 py-3 bg-background/90 backdrop-blur-xl border-t border-border flex flex-wrap gap-2 justify-start xl:justify-end xl:pr-24">
             <button type="button" onClick={reset} disabled={selected.size === 0}
               className="press h-12 px-5 rounded-full border border-border bg-card font-semibold disabled:opacity-50 inline-flex items-center gap-2">
               <RotateCcw className="w-4 h-4" />{t("symptoms.clearAll", "Clear all")}

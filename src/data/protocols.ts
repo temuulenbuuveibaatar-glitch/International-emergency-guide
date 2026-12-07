@@ -12,7 +12,7 @@ export const emergencyProtocols = [
   {
     id: "heart-attack-2025",
     title: "Acute Coronary Syndrome Protocol",
-    description: "Recognising a heart attack, calling an ambulance, and when aspirin is safe to give",
+    description: "Recognizing a heart attack, calling an ambulance, and when aspirin is safe to give",
     category: "cardiac",
     estimatedTime: "5-15 minutes"
   },
@@ -129,7 +129,7 @@ export const emergencyProtocols = [
   {
     id: "diabetic-emergency-2025",
     title: "Diabetic Emergency Protocol",
-    description: "Recognising low and high blood sugar, giving sugar when it is safe, and when to call",
+    description: "Recognizing low and high blood sugar, giving sugar when it is safe, and when to call",
     category: "metabolic",
     estimatedTime: "10-30 minutes"
   },
@@ -138,7 +138,7 @@ export const emergencyProtocols = [
   {
     id: "overdose-naloxone-2025",
     title: "Opioid Overdose & Naloxone",
-    description: "Recognising an opioid overdose, starting CPR, and giving naloxone if available",
+    description: "Recognizing an opioid overdose, starting CPR, and giving naloxone if available",
     category: "toxicological",
     estimatedTime: "Variable"
   },
@@ -154,7 +154,7 @@ export const emergencyProtocols = [
   {
     id: "shock-2025",
     title: "Shock Recognition & Management",
-    description: "Recognising shock, stopping bleeding, positioning, and keeping warm",
+    description: "Recognizing shock, stopping bleeding, positioning, and keeping warm",
     category: "critical",
     estimatedTime: "Ongoing"
   },

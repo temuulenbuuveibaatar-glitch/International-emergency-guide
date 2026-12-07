@@ -3,17 +3,17 @@
 import { useSyncExternalStore } from "react";
 import { Ambulance, Flame, Shield, Siren, Anchor, Stethoscope, HeartHandshake, FlaskConical, Car, type LucideIcon } from "lucide-react";
 
-export type Kind = "general" | "ambulance" | "fireamb" | "fire" | "police" | "coast" | "disaster" | "traffic" | "advice" | "crisis" | "poison";
+export type Kind = "general" | "ambulance" | "fireamb" | "firesea" | "fire" | "police" | "coast" | "disaster" | "traffic" | "advice" | "crisis" | "poison";
 export type Num = { number: string; kind: Kind };
 export type Country = { code: string; name: string; native: string; nums: Num[] };
 
 export const kindLabel: Record<Kind, string> = {
-  general: "All emergencies", ambulance: "Ambulance", fireamb: "Fire & ambulance", fire: "Fire", police: "Police",
+  general: "All emergencies", ambulance: "Ambulance", fireamb: "Fire & ambulance", firesea: "Fire, ambulance & sea rescue", fire: "Fire", police: "Police",
   coast: "Coast guard", disaster: "Emergency management", traffic: "Traffic accident", advice: "Medical advice (non-urgent)",
   crisis: "Suicide & crisis line", poison: "Poison control",
 };
 export const kindIcon: Record<Kind, LucideIcon> = {
-  general: Siren, ambulance: Ambulance, fireamb: Ambulance, fire: Flame, police: Shield, coast: Anchor,
+  general: Siren, ambulance: Ambulance, fireamb: Ambulance, firesea: Ambulance, fire: Flame, police: Shield, coast: Anchor,
   disaster: Siren, traffic: Car, advice: Stethoscope, crisis: HeartHandshake, poison: FlaskConical,
 };
 
@@ -24,7 +24,7 @@ export const countries: Country[] = [
   { code: "hk", name: "Hong Kong", native: "香港", nums: [n("999", "general")] },
   { code: "tw", name: "Taiwan", native: "台灣", nums: [n("119", "fireamb"), n("110", "police")] },
   { code: "jp", name: "Japan", native: "日本", nums: [n("119", "fireamb"), n("110", "police"), n("118", "coast")] },
-  { code: "kr", name: "South Korea", native: "한국", nums: [n("119", "fireamb"), n("112", "police"), n("122", "coast")] },
+  { code: "kr", name: "South Korea", native: "한국", nums: [n("119", "firesea"), n("112", "police")] },
   { code: "ru", name: "Russia", native: "Россия", nums: [n("112", "general"), n("103", "ambulance"), n("101", "fire"), n("102", "police")] },
   { code: "kz", name: "Kazakhstan", native: "Қазақстан", nums: [n("112", "general"), n("103", "ambulance"), n("101", "fire"), n("102", "police")] },
   { code: "sg", name: "Singapore", native: "Singapore", nums: [n("995", "fireamb"), n("999", "police")] },

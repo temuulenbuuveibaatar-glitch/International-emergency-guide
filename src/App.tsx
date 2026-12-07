@@ -9,16 +9,23 @@ import Layout from "./components/Layout";
 import AccessibilityPanel from "./components/AccessibilityPanel";
 import Home from "./pages/Home";
 
-// Home ships first; every other page downloads when you open it.
-const EmergencyProtocols = lazy(() => import("./pages/EmergencyProtocols"));
-const ProtocolDetail = lazy(() => import("./pages/ProtocolDetail"));
-const TreatmentGuidelines = lazy(() => import("./pages/TreatmentGuidelines"));
-const Medications = lazy(() => import("./pages/Medications"));
-const SymptomChecker = lazy(() => import("./pages/SymptomChecker"));
-const Hospitals = lazy(() => import("./pages/Hospitals"));
-const EmergencyContacts = lazy(() => import("./pages/EmergencyContacts"));
-const FireSafetyEquipment = lazy(() => import("./pages/FireSafetyEquipment"));
-const NotFound = lazy(() => import("./pages/not-found"));
+// Home ships first; every other page downloads when you open it. If a chunk fails to load
+// (an old cached page asking for a file a newer deploy replaced), reload once to get the new build.
+const page = <T extends { default: React.ComponentType }>(load: () => Promise<T>) => lazy(() => load().then((m) => { sessionStorage.removeItem("ieg-reloaded"); return m; }).catch((e) => {
+  if (sessionStorage.getItem("ieg-reloaded")) throw e;
+  sessionStorage.setItem("ieg-reloaded", "1");
+  location.reload();
+  return new Promise<never>(() => {});
+}));
+const EmergencyProtocols = page(() => import("./pages/EmergencyProtocols"));
+const ProtocolDetail = page(() => import("./pages/ProtocolDetail"));
+const TreatmentGuidelines = page(() => import("./pages/TreatmentGuidelines"));
+const Medications = page(() => import("./pages/Medications"));
+const SymptomChecker = page(() => import("./pages/SymptomChecker"));
+const Hospitals = page(() => import("./pages/Hospitals"));
+const EmergencyContacts = page(() => import("./pages/EmergencyContacts"));
+const FireSafetyEquipment = page(() => import("./pages/FireSafetyEquipment"));
+const NotFound = page(() => import("./pages/not-found"));
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const aroundNav: AroundNavHandler = (navigate, to, opts) => {

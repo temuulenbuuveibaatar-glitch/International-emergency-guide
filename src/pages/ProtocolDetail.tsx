@@ -39,7 +39,7 @@ const protocolSteps: Record<string, Step[]> = {
     },
     {
       title: "Position Person",
-      description: "Place on back on a firm, flat surface. Kneel beside the chest. Place the heel of one hand on the centre of the chest (lower half of the breastbone). Place the other hand on top, interlacing fingers.",
+      description: "Place on back on a firm, flat surface. Kneel beside the chest. Place the heel of one hand on the center of the chest (lower half of the breastbone). Place the other hand on top, interlacing fingers.",
       important: true,
       duration: "15 seconds",
       tips: ["Firm surface is essential", "Center of chest, not too high", "Keep arms straight"]
@@ -294,10 +294,10 @@ const protocolSteps: Record<string, Step[]> = {
     },
     {
       title: "Cool the Burn",
-      description: "Cool with cool running water for at least 20 minutes - not ice or iced water. Remove jewellery and loose clothing near the burn before swelling starts, unless stuck to the skin. For chemical burns, brush off any powder, then flush with plenty of water.",
+      description: "Cool with cool running water for at least 20 minutes - not ice or iced water. Remove jewelry and loose clothing near the burn before swelling starts, unless stuck to the skin. For chemical burns, brush off any powder, then flush with plenty of water.",
       important: true,
       duration: "At least 20 minutes",
-      tips: ["Cool running water, not ice", "Remove jewellery early", "Keep the rest of the person warm"]
+      tips: ["Cool running water, not ice", "Remove jewelry early", "Keep the rest of the person warm"]
     },
     {
       title: "Cover Loosely",
@@ -317,7 +317,7 @@ const protocolSteps: Record<string, Step[]> = {
   "fractures-2025": [
     {
       title: "Assess for Fracture",
-      description: "Look for deformity, swelling, inability to bear weight, severe pain, numbness/tingling. Compare to uninjured side. Check colour, warmth, feeling and movement below the injury.",
+      description: "Look for deformity, swelling, inability to bear weight, severe pain, numbness/tingling. Compare to uninjured side. Check color, warmth, feeling and movement below the injury.",
       important: true,
       duration: "2-3 minutes",
       tips: ["Compare both sides", "Check below the injury", "Note what you find"]
@@ -338,7 +338,7 @@ const protocolSteps: Record<string, Step[]> = {
     },
     {
       title: "Check Circulation Frequently",
-      description: "Check skin colour, warmth and feeling below the injury regularly. If it becomes pale, cold, numb or more painful, loosen the splint slightly.",
+      description: "Check skin color, warmth and feeling below the injury regularly. If it becomes pale, cold, numb or more painful, loosen the splint slightly.",
       important: true,
       duration: "Every 15 minutes",
       tips: ["Skin should be warm and pink", "Watch for numbness", "Loosen if circulation poor"]
@@ -621,7 +621,7 @@ const protocolSteps: Record<string, Step[]> = {
   "heat-illness-2025": [
     {
       title: "Recognize Heat Emergency",
-      description: "Heat exhaustion: heavy sweating, weakness, headache, nausea, dizziness. Heatstroke: very hot body with confusion, strange behaviour, collapse or seizure. People with exertional heatstroke (after exercise or work) may still be sweating.",
+      description: "Heat exhaustion: heavy sweating, weakness, headache, nausea, dizziness. Heatstroke: very hot body with confusion, strange behavior, collapse or seizure. People with exertional heatstroke (after exercise or work) may still be sweating.",
       important: true,
       duration: "1-2 minutes",
       tips: ["Confusion is the key warning sign", "Sweating does not rule out heatstroke", "Heatstroke = emergency"]
@@ -642,7 +642,7 @@ const protocolSteps: Record<string, Step[]> = {
     },
     {
       title: "Call {{num}} for Any Confusion",
-      description: "Call {{num}} for any confusion, strange behaviour, collapse or seizure in the heat - even if they are still sweating. Keep cooling while you wait; don't stop cooling to move them.",
+      description: "Call {{num}} for any confusion, strange behavior, collapse or seizure in the heat - even if they are still sweating. Keep cooling while you wait; don't stop cooling to move them.",
       important: true,
       duration: "If heatstroke signs",
       tips: ["Confusion = call", "Continue cooling", "Monitor closely"]
@@ -746,7 +746,7 @@ const protocolSteps: Record<string, Step[]> = {
     },
     {
       title: "Don't Induce Vomiting",
-      description: "Never make the person vomit unless told to by a poison centre or medical professional. Some substances cause more damage coming up. Don't give activated charcoal unless directed.",
+      description: "Never make the person vomit unless told to by a poison center or medical professional. Some substances cause more damage coming up. Don't give activated charcoal unless directed.",
       important: true,
       duration: "Throughout care",
       tips: ["No vomiting unless told", "Some poisons worse coming up", "Wait for instructions"]
@@ -916,7 +916,7 @@ const protocolWarnings: Record<string, string[]> = {
     "Don't delay CPR while looking for naloxone"
   ],
   "poisoning-2025": [
-    "Never induce vomiting unless specifically told to by a poison centre or doctor",
+    "Never induce vomiting unless specifically told to by a poison center or doctor",
     "Don't give activated charcoal unless directed by professionals",
     "Don't try to neutralize poisons with household substances",
     "Always bring the poison container or a photo of its label to hospital"
@@ -1092,13 +1092,13 @@ const protocolNotes: Record<string, string[]> = {
     "Withdrawal symptoms are unpleasant but rarely dangerous"
   ],
   "poisoning-2025": [
-    "Poison centres can tell you whether hospital care is needed",
+    "Poison centers can tell you whether hospital care is needed",
     "Keep medicines and chemicals locked away and in original containers",
     "Time since ingestion affects treatment options",
     "Bring the container or a photo of the label"
   ],
   "shock-2025": [
-    "Recognising shock early and calling for help matters most",
+    "Recognizing shock early and calling for help matters most",
     "Shock can worsen quickly even if the person seems stable",
     "Stopping bleeding is the main first-aid treatment for blood-loss shock",
     "Keep them lying down and warm"
@@ -1722,7 +1722,7 @@ export default function ProtocolDetail() {
             <span className="text-muted-foreground"> / {t(`v2.cat.${protocol.category}`, protocol.category)}</span>
           </p>
           <h1 className="font-display font-extrabold uppercase leading-[0.9] tracking-tight text-[clamp(34px,6.5vw,92px)] mt-3 break-words hyphens-auto">
-            <span className="line-mask"><span style={{ "--d": "80ms" } as CSSProperties}>{title}</span></span>
+            {title}
           </h1>
         </div>
       </header>
@@ -1737,7 +1737,7 @@ export default function ProtocolDetail() {
               <ul className="mt-5 grid gap-4 md:grid-cols-3">
                 {tips.map((tip, i) => (
                   <li key={i} className="flex gap-3">
-                    <span className="font-display font-bold tnum text-primary text-lg leading-6">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="shrink-0 font-display font-bold tnum text-primary text-lg leading-6">{String(i + 1).padStart(2, "0")}</span>
                     <span className="font-medium leading-6">{tip}</span>
                   </li>
                 ))}
@@ -1753,7 +1753,7 @@ export default function ProtocolDetail() {
                   <p className="eyebrow text-primary tnum">
                     {t("v2.stepsDone", { defaultValue: "{{done}} of {{total}} done", done: done.size, total: steps.length })}
                   </p>
-                  <h2 className="reveal font-display font-extrabold uppercase text-[clamp(30px,4.5vw,56px)] leading-[0.92] mt-2">{t("protocols.stepByStep", "Step-by-Step Protocol")}</h2>
+                  <h2 className="font-display font-extrabold uppercase text-[clamp(30px,4.5vw,56px)] leading-[0.92] mt-2">{t("protocols.stepByStep", "Step-by-Step Protocol")}</h2>
                 </div>
                 {done.size > 0 && (
                   <button type="button" onClick={() => setDone(new Set())}
@@ -1775,7 +1775,7 @@ export default function ProtocolDetail() {
                     .filter(Boolean);
                   const isDone = done.has(index);
                   return (
-                    <li key={key} className={`reveal rounded-[22px] border p-5 md:p-7 grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 md:gap-x-8 transition-[opacity,border-color,background-color] duration-300 ${isDone ? "border-border bg-muted/40 opacity-60" : "border-border bg-card"}`}>
+                    <li key={key} className={`rounded-[22px] border p-5 md:p-7 grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 md:gap-x-8 transition-[opacity,border-color,background-color] duration-300 ${isDone ? "border-border bg-muted/40 opacity-60" : "border-border bg-card"}`}>
                       <span aria-hidden className={`font-display font-extrabold tnum leading-[0.85] text-[56px] md:text-[80px] ${isDone ? "text-muted-foreground line-through decoration-2" : step.important ? "text-primary" : "text-muted-foreground"}`}>
                         {String(n).padStart(2, "0")}
                       </span>
@@ -1814,7 +1814,7 @@ export default function ProtocolDetail() {
 
           {/* warnings */}
           {warnings.length > 0 && (
-            <section className="reveal mt-10 rounded-[22px] border-2 border-primary/50 bg-primary/5 p-6 md:p-8">
+            <section className="mt-10 rounded-[22px] border-2 border-primary/50 bg-primary/5 p-6 md:p-8">
               <h2 className="flex items-center gap-3 font-display font-bold text-2xl text-primary">
                 <TriangleAlert className="w-6 h-6 shrink-0" />{t("protocols.warnings", "Important Warnings")}
               </h2>
@@ -1830,7 +1830,7 @@ export default function ProtocolDetail() {
 
           {/* notes */}
           {notes.length > 0 && (
-            <section className="reveal mt-4 rounded-[22px] border border-border bg-card p-6 md:p-8">
+            <section className="mt-4 rounded-[22px] border border-border bg-card p-6 md:p-8">
               <h2 className="flex items-center gap-3 font-display font-bold text-2xl">
                 <Info className="w-6 h-6 shrink-0 text-muted-foreground" />{t("protocols.additionalNotes", "Additional Notes")}
               </h2>

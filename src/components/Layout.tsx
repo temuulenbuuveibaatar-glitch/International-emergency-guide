@@ -196,12 +196,12 @@ function MobileNav() {
         </div>
       </nav>
       {/* sheet */}
-      <div className={`xl:hidden fixed inset-0 z-50 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0 pointer-events-none"}`} aria-hidden={!open}>
+      <div className={`xl:hidden fixed inset-0 z-[60] transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0 pointer-events-none"}`} aria-hidden={!open}>
         <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
-        <div className={`absolute inset-x-0 bottom-0 rounded-t-[28px] bg-background p-5 pb-[max(20px,env(safe-area-inset-bottom))] transition-transform duration-500 [transition-timing-function:var(--ease-out)] ${open ? "translate-y-0" : "translate-y-full"}`} role="dialog" aria-label="Menu">
+        <div className={`absolute inset-x-0 bottom-0 max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-[28px] bg-background p-5 pb-[max(20px,env(safe-area-inset-bottom))] transition-transform duration-500 [transition-timing-function:var(--ease-out)] ${open ? "translate-y-0" : "translate-y-full"}`} role="dialog" aria-modal="true" aria-label={t("v2.menu", "Menu")}>
           <div className="flex items-center justify-between mb-4">
-            <span className="eyebrow text-muted-foreground">Menu</span>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="press grid place-items-center w-11 h-11 rounded-full border border-border"><X className="w-5 h-5" /></button>
+            <span className="eyebrow text-muted-foreground">{t("v2.menu", "Menu")}</span>
+            <button type="button" onClick={() => setOpen(false)} aria-label={t("v2.close", "Close")} className="press grid place-items-center w-11 h-11 rounded-full border border-border"><X className="w-5 h-5" /></button>
           </div>
           <div className="grid grid-cols-2 gap-2">
             {navigationItems.map((it) => {
@@ -220,25 +220,28 @@ function MobileNav() {
   );
 }
 
+// The author's portfolio. Change it here when the portfolio moves to a new address.
+const AUTHOR_URL = "https://temkas-portolfio.vercel.app";
+
 function Footer() {
   const { t } = useTranslation();
   return (
     <footer className="mt-24 border-t border-border">
       <div className="container mx-auto px-5 py-14 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <div className="flex items-center gap-3"><Mark className="w-9 h-9" /><span className="font-display font-bold text-lg">Emergency Guide</span></div>
+          <div className="flex items-center gap-3"><Mark className="w-9 h-9" /><span className="font-display font-bold text-lg">{t("home.title", "International Emergency Guide")}</span></div>
           <p className="mt-4 max-w-md text-sm text-muted-foreground">
-            This guide supports, and never replaces, first-aid training or the instructions of the emergency dispatcher. In an emergency, always call first.
+            {t("v2.footNote", "This guide supports, and never replaces, first-aid training or the instructions of the emergency dispatcher. In an emergency, always call first.")}
           </p>
         </div>
         <div>
-          <p className="eyebrow text-muted-foreground mb-3">Guide</p>
+          <p className="eyebrow text-muted-foreground mb-3">{t("v2.footGuide", "Guide")}</p>
           <ul className="grid gap-2 text-sm">
             {navigationItems.map((i) => <li key={i.path}><Link href={i.path} transition className="hover:text-primary transition-colors">{t(`nav.${i.key}`)}</Link></li>)}
           </ul>
         </div>
         <div>
-          <p className="eyebrow text-muted-foreground mb-3">Sources</p>
+          <p className="eyebrow text-muted-foreground mb-3">{t("v2.footSources", "Sources")}</p>
           <ul className="grid gap-2 text-sm">
             {[
               ["AHA Guidelines for CPR & ECC 2025", "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines"],
@@ -252,11 +255,11 @@ function Footer() {
         </div>
       </div>
       <div className="overflow-hidden border-t border-border">
-        <p aria-hidden className="reveal-x font-display font-extrabold uppercase leading-[0.8] tracking-tight text-[18vw] text-foreground/[0.06] whitespace-nowrap py-4 -mb-[3vw]">Call first.</p>
+        <p aria-hidden className="reveal-x font-display font-extrabold uppercase leading-[0.8] tracking-tight text-[18vw] text-foreground/[0.06] whitespace-nowrap py-4 -mb-[3vw]">{t("v2.callFirst", "Call first")}.</p>
       </div>
       <div className="container mx-auto px-5 py-6 flex flex-wrap justify-between gap-3 text-xs text-muted-foreground pb-28 xl:pb-6">
-        <span>International Emergency Guide</span>
-        <a href="https://temkas-portolfio.vercel.app" className="hover:text-primary">Built by Temuulen Buuveibaatar</a>
+        <span>{t("home.title", "International Emergency Guide")}</span>
+        <a href={AUTHOR_URL} className="hover:text-primary">{t("v2.footBuilt", { name: "Temuulen Buuveibaatar", defaultValue: "Built by {{name}}" })}</a>
       </div>
     </footer>
   );

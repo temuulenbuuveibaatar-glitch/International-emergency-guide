@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useCountryName } from "@/lib/tx";
 import { Phone, MapPin } from "lucide-react";
 import { countries, kindIcon, kindLabel, setCountry, useCountry } from "@/data/emergencyNumbers";
+import CountryPicker from "@/components/CountryPicker";
 
 export default function EmergencyContacts() {
   const { t } = useTranslation();
@@ -15,19 +16,14 @@ export default function EmergencyContacts() {
     <section className="container mx-auto px-5 pt-10 md:pt-16">
       <p className="eyebrow text-primary fade-in">{countries.length - 1} {t("v2.countriesShort", "countries")}</p>
       <h1 className="font-display font-extrabold uppercase text-[clamp(34px,8vw,120px)] leading-[0.9] [overflow-wrap:anywhere] [hyphens:auto] mt-3">
-        <span className="line-mask"><span>{t("nav.contacts", "Emergency numbers")}</span></span>
+        {t("nav.contacts", "Emergency numbers")}
       </h1>
 
       <div className="grid lg:grid-cols-[1.2fr_1fr] gap-4 mt-10">
         <div className="fade-in rounded-[2rem] bg-primary text-primary-foreground p-6 md:p-10 flex flex-col gap-6" style={{ "--d": "200ms" } as CSSProperties}>
-          <label className="flex items-center gap-3 text-sm font-semibold opacity-90">
-            <MapPin className="w-4 h-4" />
-            <span className="sr-only">{t("v2.country", "Country")}</span>
-            <select value={here.code} onChange={(e) => setCountry(e.target.value)}
-              className="bg-white/15 rounded-full px-4 h-10 outline-none focus-visible:ring-2 ring-white">
-              {countries.map((c) => <option key={c.code} value={c.code} className="text-black">{cname(c)}</option>)}
-            </select>
-          </label>
+          <CountryPicker tone="onPrimary" label={t("v2.country", "Country")} value={here.code} onChange={setCountry}
+            icon={<MapPin className="w-4 h-4 shrink-0" aria-hidden />}
+            options={countries.map((c) => ({ value: c.code, label: cname(c), hint: c.nums[0].number }))} />
           <a href={`tel:${first.number.replace(/\s/g, "")}`} className="press group flex items-end justify-between gap-6">
             <span>
               <span className="flex items-center gap-2 text-lg font-semibold"><FirstIcon className="w-5 h-5" />{t(`v2.kind.${first.kind}`, kindLabel[first.kind])}</span>
@@ -59,12 +55,12 @@ export default function EmergencyContacts() {
         </ul>
       </div>
 
-      <h2 className="font-display font-bold text-3xl md:text-5xl mt-20 mb-6 reveal">{t("v2.everyCountry", "Every country")}</h2>
+      <h2 className="font-display font-bold text-3xl md:text-5xl mt-20 mb-6">{t("v2.everyCountry", "Every country")}</h2>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {countries.map((c) => (
           <button key={c.code} type="button" onClick={() => { setCountry(c.code); window.scrollTo({ top: 0, behavior: "smooth" }); }}
             aria-pressed={c.code === here.code}
-            className={`reveal press text-left rounded-2xl border p-5 transition-colors ${c.code === here.code ? "border-primary bg-primary/5" : "border-border bg-card hover:border-foreground"}`}>
+            className={`press text-left rounded-2xl border p-5 transition-colors ${c.code === here.code ? "border-primary bg-primary/5" : "border-border bg-card hover:border-foreground"}`}>
             <span className="flex items-baseline justify-between gap-3">
               <span className="font-semibold">{cname(c)}</span>
               <span className="text-sm text-muted-foreground">{c.native !== cname(c) && c.native !== c.name && c.code !== "eu" ? c.native : ""}</span>

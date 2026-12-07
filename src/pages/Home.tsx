@@ -3,11 +3,12 @@ import { useState } from "react";
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
 import { useCountryName } from "@/lib/tx";
-import { ArrowRight, ArrowUpRight, Phone, Pause, Play, Building2, Pill, Activity, Stethoscope, Flame, WifiOff, Languages, UserX, ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Phone, Pause, Play, Building2, Pill, Activity, Stethoscope, Flame, WifiOff, Languages, UserX } from "lucide-react";
 import { emergencyProtocols } from "../data/protocols";
 import { countries, useCountry, setCountry, kindLabel, kindIcon } from "../data/emergencyNumbers";
 import EmergencyProtocolCard from "../components/EmergencyProtocolCard";
 import { metaFor } from "@/lib/protocolMeta";
+import CountryPicker from "@/components/CountryPicker";
 
 function Hero() {
   const { t } = useTranslation();
@@ -54,13 +55,8 @@ function Hero() {
         <div className="fade-in min-w-0 rounded-[28px] bg-primary text-primary-foreground p-6 md:p-7 shadow-[0_30px_80px_-30px_hsl(var(--primary)/0.8)]" style={{ "--d": "380ms" } as CSSProperties}>
           <div className="flex items-center justify-between gap-3">
             <span className="eyebrow opacity-85">{t("v2.callFirst", "Call first")}</span>
-            <label className="relative inline-flex items-center gap-1 rounded-full bg-white/15 pl-3 pr-2 h-9 text-sm font-medium">
-              <span className="sr-only">{t("v2.country", "Country")}</span>
-              <select value={c.code} onChange={(e) => setCountry(e.target.value)} className="bg-transparent appearance-none pr-5 outline-none cursor-pointer [&>option]:text-black">
-                {countries.map((x) => <option key={x.code} value={x.code}>{cname(x)}</option>)}
-              </select>
-              <ChevronDown className="w-4 h-4 absolute right-2 pointer-events-none" />
-            </label>
+            <CountryPicker tone="onPrimary" align="right" label={t("v2.country", "Country")} value={c.code} onChange={setCountry}
+              options={countries.map((x) => ({ value: x.code, label: cname(x), hint: x.nums[0].number }))} />
           </div>
           <a href={`tel:${first.number.replace(/\s/g, "")}`} className="press mt-6 flex items-center gap-5 group">
             <span className="grid place-items-center w-16 h-16 rounded-full bg-white text-primary shrink-0 transition-transform duration-500 [transition-timing-function:var(--ease-out)] group-hover:rotate-[-12deg]"><Phone className="w-7 h-7" /></span>
@@ -77,7 +73,7 @@ function Hero() {
                   <li key={n.number + n.kind}>
                     <a href={`tel:${n.number.replace(/[\s-]/g, "")}`} className="press flex items-center gap-2.5 rounded-2xl bg-white/12 hover:bg-white/20 transition-colors p-3">
                       <I className="w-4 h-4 shrink-0 opacity-90" />
-                      <span className="min-w-0"><span className="block font-bold tnum leading-tight">{n.number}</span><span className="block text-xs opacity-85 truncate">{t(`v2.kind.${n.kind}`, kindLabel[n.kind])}</span></span>
+                      <span className="min-w-0"><span className="block font-bold tnum leading-tight">{n.number}</span><span className="block text-xs opacity-85 leading-snug line-clamp-2">{t(`v2.kind.${n.kind}`, kindLabel[n.kind])}</span></span>
                     </a>
                   </li>
                 );

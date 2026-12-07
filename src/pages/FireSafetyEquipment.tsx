@@ -118,7 +118,7 @@ const equipmentItems: EquipmentItem[] = [
       "Make sure everyone in the home knows where it is and how to use it",
     ],
     safetyTips: [
-      "Plan two ways out of every room and practise your escape plan",
+      "Plan two ways out of every room and practice your escape plan",
       "Choose a meeting point outside, a safe distance from the building",
       "Keep escape routes and windows clear of furniture",
       "Feel doors with the back of your hand before opening. If hot, use another way",
