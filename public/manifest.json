@@ -1,0 +1,15 @@
+{
+  "name": "International Emergency Guide",
+  "short_name": "Emergency",
+  "description": "First aid, emergency numbers and hospitals. Works offline.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f5f2",
+  "theme_color": "#d4261d",
+  "categories": ["health", "medical"],
+  "icons": [
+    { "src": "/icon-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
