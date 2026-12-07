@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type KeyboardEvent } from "react";
 import { Link, useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
 import { useCountryName } from "@/lib/tx";
-import { Phone, Moon, Sun, Menu, X, ArrowUpRight, Globe } from "lucide-react";
+import { Phone, Moon, Sun, Menu, X, ArrowUpRight, Globe, ChevronDown, Check } from "lucide-react";
 import { navigationItems } from "../data/navigationItems";
 import { useCountry, kindLabel } from "../data/emergencyNumbers";
 import { useAccessibility } from "../contexts/AccessibilityContext";
@@ -34,17 +34,100 @@ function CallButton({ compact = false }: { compact?: boolean }) {
   );
 }
 
-function LanguageSelect() {
+// Each language's name in the language currently shown, e.g. "German" / "德语" under "Deutsch".
+function useLangLabel() {
   const { i18n } = useTranslation();
+  return (code: string) => {
+    try { return new Intl.DisplayNames([i18n.resolvedLanguage || "en"], { type: "language" }).of(code) || code; }
+    catch { return code; }
+  };
+}
+
+function LanguageSelect({ inline = false }: { inline?: boolean }) {
+  const { t, i18n } = useTranslation();
+  const label = useLangLabel();
+  const current = i18n.resolvedLanguage || "en";
+  const [open, setOpen] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const items = useRef<(HTMLButtonElement | null)[]>([]);
+  const pick = (code: string) => { i18n.changeLanguage(code); setOpen(false); trigger.current?.focus(); };
+
+  useEffect(() => {
+    if (!open) return;
+    const i = Math.max(0, LANGUAGES.findIndex((l) => l.code === current));
+    requestAnimationFrame(() => items.current[i]?.focus());
+    const away = (e: PointerEvent) => { if (!wrap.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [open, current]);
+
+  const onKey = (e: KeyboardEvent) => {
+    const list = items.current.filter(Boolean) as HTMLButtonElement[];
+    const at = list.indexOf(document.activeElement as HTMLButtonElement);
+    const go = (n: number) => { e.preventDefault(); list[(n + list.length) % list.length]?.focus(); };
+    if (e.key === "ArrowDown") go(at + 1);
+    else if (e.key === "ArrowUp") go(at - 1);
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(list.length - 1);
+    else if (e.key === "Escape") { e.preventDefault(); setOpen(false); trigger.current?.focus(); }
+    else if (e.key === "Tab") setOpen(false);
+  };
+
+  if (inline) {
+    // inside the phone menu: every language visible at once
+    return (
+      <div role="radiogroup" aria-label={t("v2.language", "Language")} className="grid grid-cols-2 gap-2 w-full">
+        {LANGUAGES.map((l) => {
+          const on = l.code === current;
+          return (
+            <button key={l.code} type="button" role="radio" aria-checked={on} lang={l.code} onClick={() => i18n.changeLanguage(l.code)}
+              className={`press flex items-center gap-3 rounded-2xl border px-3 py-2.5 text-left transition-colors ${on ? "border-foreground bg-foreground text-background" : "border-border bg-card/60 hover:border-foreground"}`}>
+              <span className={`font-mono text-[11px] font-semibold tracking-wider ${on ? "opacity-70" : "text-muted-foreground"}`}>{l.code.toUpperCase()}</span>
+              <span className="font-semibold leading-tight">{l.name}</span>
+            </button>
+          );
+        })}
+      </div>
+    );
+  }
+
+  const cur = LANGUAGES.find((l) => l.code === current) ?? LANGUAGES[0];
   return (
-    <label className="relative inline-flex items-center h-11 rounded-full border border-border bg-card/60 pl-3 pr-2 gap-1.5 text-sm font-medium">
-      <Globe className="w-4 h-4 text-muted-foreground" aria-hidden />
-      <span className="sr-only">Language</span>
-      <select value={i18n.resolvedLanguage} onChange={(e) => i18n.changeLanguage(e.target.value)}
-        className="bg-transparent appearance-none pr-1 outline-none cursor-pointer">
-        {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.name}</option>)}
-      </select>
-    </label>
+    <div ref={wrap} className="relative" onKeyDown={onKey}>
+      <button ref={trigger} type="button" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}
+        aria-label={`${t("v2.language", "Language")}: ${cur.name}`}
+        className={`press inline-flex items-center h-11 rounded-full border pl-3 pr-3 gap-2 text-sm font-medium transition-colors ${open ? "border-foreground bg-card" : "border-border bg-card/60 hover:border-foreground"}`}>
+        <Globe className="w-4 h-4 text-muted-foreground" aria-hidden />
+        <span lang={cur.code}>{cur.name}</span>
+        <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform duration-200 ${open ? "rotate-180" : ""}`} aria-hidden />
+      </button>
+      {open && (
+        <div role="menu" aria-label={t("v2.language", "Language")}
+          className="lang-pop absolute right-0 top-[calc(100%+8px)] z-50 w-72 rounded-[22px] border border-border bg-card p-1.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)]">
+          <p className="eyebrow text-muted-foreground px-3 pt-2 pb-1.5">{t("v2.language", "Language")}</p>
+          {LANGUAGES.map((l, i) => {
+            const on = l.code === current;
+            return (
+              <button key={l.code} ref={(el) => { items.current[i] = el; }} type="button" role="menuitemradio" aria-checked={on}
+                onClick={() => pick(l.code)}
+                className={`group w-full flex items-center gap-3 rounded-2xl px-3 py-2.5 text-left outline-none transition-colors focus-visible:bg-muted hover:bg-muted ${on ? "bg-muted" : ""}`}>
+                <span className={`grid place-items-center w-9 h-9 shrink-0 rounded-xl font-mono text-[11px] font-semibold tracking-wider transition-colors ${on ? "bg-foreground text-background" : "bg-background border border-border text-muted-foreground group-hover:text-foreground"}`}>
+                  {l.code.toUpperCase()}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span lang={l.code} className="block font-semibold leading-tight">{l.name}</span>
+                  {label(l.code).toLowerCase() !== l.name.toLowerCase() && (
+                    <span className="block text-xs text-muted-foreground mt-0.5 truncate">{label(l.code)}</span>
+                  )}
+                </span>
+                {on && <Check className="w-4 h-4 shrink-0 text-primary" aria-hidden />}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -130,7 +213,7 @@ function MobileNav() {
               );
             })}
           </div>
-          <div className="flex items-center gap-2 mt-4"><LanguageSelect /><ThemeToggle /></div>
+          <div className="mt-4 grid gap-3"><LanguageSelect inline /><ThemeToggle /></div>
         </div>
       </div>
     </>

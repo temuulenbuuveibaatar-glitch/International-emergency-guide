@@ -2119,7 +2119,8 @@
       "cn": "China (mainland)",
       "eu": "Other EU country"
     },
-    "more": "More"
+    "more": "More",
+    "language": "Language"
   },
   "protocolExtras": {
     "cpr2025": {

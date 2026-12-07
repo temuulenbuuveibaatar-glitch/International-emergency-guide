@@ -2119,7 +2119,8 @@
       "cn": "중국 본토",
       "eu": "기타 EU 국가"
     },
-    "more": "더보기"
+    "more": "더보기",
+    "language": "언어"
   },
   "protocolExtras": {
     "cpr2025": {

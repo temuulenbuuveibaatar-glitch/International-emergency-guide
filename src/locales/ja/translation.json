@@ -2119,7 +2119,8 @@
       "cn": "中国本土",
       "eu": "その他の EU 加盟国"
     },
-    "more": "その他"
+    "more": "その他",
+    "language": "言語"
   },
   "protocolExtras": {
     "cpr2025": {
