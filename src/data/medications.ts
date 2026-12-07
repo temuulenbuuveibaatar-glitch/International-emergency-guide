@@ -346,5 +346,260 @@ export const medications: Medication[] = [
     },
     contraindications: ["Untreated serious infection"],
     warnings: ["Do not stop suddenly after more than 3 weeks of use", "Take in the morning with food", "Carry a steroid card if on long-term treatment"]
+  },
+  // ---- Added Dec 2026 ----
+  {
+    id: "naproxen",
+    name: "Naproxen",
+    category: "nsaid",
+    rx: false,
+    description: "A longer-acting anti-inflammatory painkiller for muscle and joint pain, period pain and headache.",
+    dosageForm: ["tablet", "capsule"],
+    dosage: "Over the counter (naproxen sodium): adults 220 mg every 8-12 hours; 440 mg may be taken for the first dose. Maximum 660 mg in 24 hours without a prescription.",
+    interactions: ["Warfarin and other blood thinners", "Aspirin", "ACE inhibitors and diuretics", "Lithium", "SSRI antidepressants"],
+    sideEffects: {
+      common: ["Stomach upset", "Heartburn", "Drowsiness", "Dizziness"],
+      serious: ["Stomach bleeding", "Kidney problems", "Higher risk of heart attack or stroke"]
+    },
+    contraindications: ["Aspirin or NSAID allergy", "Active stomach ulcer or bleeding", "Severe heart failure", "Last 3 months of pregnancy"],
+    warnings: ["Take with food or milk", "Do not combine with ibuprofen or other NSAIDs", "Do not use for pain for more than 10 days without medical advice"]
+  },
+  {
+    id: "fexofenadine",
+    name: "Fexofenadine",
+    category: "antihistamine",
+    rx: false,
+    description: "A non-drowsy antihistamine for hay fever and hives.",
+    dosageForm: ["tablet"],
+    dosage: "Adults and children 12 and over: 180 mg once a day, or 60 mg twice a day. Swallow with water.",
+    interactions: ["Antacids with aluminium or magnesium: take 2 hours apart", "Fruit juice (grapefruit, orange, apple) lowers how much is absorbed"],
+    sideEffects: {
+      common: ["Headache", "Nausea", "Dizziness"],
+      serious: ["Severe allergic reaction"]
+    },
+    contraindications: ["Known allergy to fexofenadine"],
+    warnings: ["Take with water, not fruit juice", "For swelling of the lips or tongue or trouble breathing, call the emergency number"]
+  },
+  {
+    id: "hydrocortisone-cream",
+    name: "Hydrocortisone cream 1%",
+    genericName: "Hydrocortisone",
+    category: "dermatological",
+    rx: false,
+    description: "A mild steroid cream that calms itchy, inflamed skin from insect bites, eczema and contact rashes.",
+    dosageForm: ["cream"],
+    dosage: "Apply a thin layer to the affected skin 1-2 times a day. Do not use for more than 7 days without medical advice.",
+    sideEffects: {
+      common: ["Mild burning or stinging"],
+      serious: ["Thinning of the skin with long use", "A skin infection getting worse"]
+    },
+    contraindications: ["Infected skin (cold sores, impetigo, fungal infections)", "Broken skin or open wounds", "Eyes", "Face or children under 10, unless a doctor advises"],
+    warnings: ["Not for acne", "Stop and see a doctor if the rash spreads or gets worse"]
+  },
+  {
+    id: "famotidine",
+    name: "Famotidine",
+    category: "gastro",
+    rx: false,
+    description: "Reduces stomach acid. Used for heartburn and indigestion.",
+    dosageForm: ["tablet"],
+    dosage: "Heartburn: adults 10-20 mg once or twice a day. Maximum 40 mg in 24 hours without a prescription. Do not use for more than 14 days without medical advice.",
+    sideEffects: {
+      common: ["Headache", "Constipation", "Diarrhoea", "Dizziness"],
+      serious: ["Confusion in older adults or people with kidney disease", "Irregular heartbeat (rare)"]
+    },
+    contraindications: ["Allergy to famotidine or similar acid reducers"],
+    warnings: ["See a doctor for trouble swallowing, vomiting blood, black stools or weight loss", "Lower doses are needed in kidney disease"]
+  },
+  {
+    id: "ondansetron",
+    name: "Ondansetron",
+    category: "gastro",
+    rx: true,
+    description: "A prescription medicine that prevents and treats nausea and vomiting, for example after surgery or chemotherapy.",
+    dosageForm: ["tablet", "orally_disintegrating_tablet", "injection"],
+    dosage: "Adults: 4-8 mg, up to every 8 hours as prescribed. Dissolving tablets are placed on the tongue.",
+    interactions: ["Apomorphine", "Other medicines that affect heart rhythm (QT interval)", "SSRIs and other serotonin medicines"],
+    sideEffects: {
+      common: ["Headache", "Constipation", "Tiredness"],
+      serious: ["Irregular heartbeat", "Serotonin syndrome (agitation, fever, muscle twitching)", "Severe allergic reaction"]
+    },
+    contraindications: ["Taking apomorphine", "Congenital long QT syndrome"],
+    warnings: ["Vomiting blood, severe stomach pain or signs of dehydration need a doctor"]
+  },
+  {
+    id: "clopidogrel",
+    name: "Clopidogrel",
+    category: "anticoagulant",
+    rx: true,
+    description: "An antiplatelet medicine that stops blood clots forming after a heart attack, a stent or a stroke.",
+    dosageForm: ["tablet"],
+    dosage: "75 mg once a day. A single loading dose of 300-600 mg may be given in hospital.",
+    interactions: ["Omeprazole and esomeprazole (make it work less well)", "Warfarin and other blood thinners", "NSAIDs", "SSRI antidepressants"],
+    sideEffects: {
+      common: ["Bruising", "Nosebleeds", "Diarrhoea"],
+      serious: ["Severe bleeding", "Black or bloody stools", "A rare blood disorder (TTP): fever, purple spots, confusion"]
+    },
+    contraindications: ["Active bleeding, such as a bleeding ulcer or bleeding in the brain", "Severe liver disease"],
+    warnings: ["Do not stop without talking to your heart doctor, especially after a stent", "Tell dentists and surgeons that you take it"]
+  },
+  {
+    id: "warfarin",
+    name: "Warfarin",
+    category: "anticoagulant",
+    rx: true,
+    description: "A blood thinner that prevents clots in atrial fibrillation, deep vein thrombosis, pulmonary embolism and with mechanical heart valves.",
+    dosageForm: ["tablet"],
+    dosage: "The dose is individual and set by INR blood tests, often 2-10 mg once a day at the same time. Never change the dose yourself.",
+    interactions: ["Aspirin and NSAIDs", "Many antibiotics", "Amiodarone", "St John's wort and other herbal products", "Big changes in vitamin K intake (leafy green vegetables)"],
+    sideEffects: {
+      common: ["Bruising", "Bleeding gums"],
+      serious: ["Severe bleeding", "Blood in the urine or black stools", "Coughing or vomiting blood", "Sudden severe headache"]
+    },
+    contraindications: ["Active major bleeding", "Pregnancy, except under specialist care"],
+    warnings: ["Regular INR blood tests are essential", "A head injury while taking warfarin needs urgent assessment, even if you feel fine", "Check with a pharmacist before starting any new medicine"]
+  },
+  {
+    id: "losartan",
+    name: "Losartan",
+    category: "antihypertensive",
+    rx: true,
+    description: "Lowers blood pressure and protects the kidneys in diabetes. Often used when ACE inhibitors cause a cough.",
+    dosageForm: ["tablet"],
+    dosage: "Usually 50 mg once a day; range 25-100 mg.",
+    interactions: ["Potassium supplements and salt substitutes", "NSAIDs", "Lithium", "Spironolactone"],
+    sideEffects: {
+      common: ["Dizziness", "Tiredness"],
+      serious: ["High potassium", "Kidney problems", "Swelling of the face, lips or tongue (rare)"]
+    },
+    contraindications: ["Pregnancy", "Taking aliskiren if you have diabetes"],
+    warnings: ["Stand up slowly", "Potassium and kidney blood tests are needed"]
+  },
+  {
+    id: "levothyroxine",
+    name: "Levothyroxine",
+    category: "endocrine",
+    rx: true,
+    description: "Replaces thyroid hormone when the thyroid gland is underactive.",
+    dosageForm: ["tablet", "liquid"],
+    dosage: "The dose is individual and set by blood tests, typically 25-200 micrograms once a day. Take on an empty stomach, 30-60 minutes before breakfast.",
+    interactions: ["Calcium and iron supplements: take 4 hours apart", "Antacids", "Proton pump inhibitors", "Warfarin (its effect can increase)"],
+    sideEffects: {
+      common: ["Palpitations if the dose is too high", "Sweating or feeling hot if the dose is too high", "Trouble sleeping"],
+      serious: ["Chest pain or a fast irregular heartbeat", "Severe allergic reaction"]
+    },
+    contraindications: ["Untreated adrenal insufficiency", "Untreated overactive thyroid"],
+    warnings: ["Take it the same way every day", "Never use it to lose weight"]
+  },
+  {
+    id: "insulin-rapid",
+    name: "Rapid-acting insulin",
+    genericName: "Insulin aspart, lispro or glulisine",
+    category: "diabetes",
+    rx: true,
+    description: "Mealtime insulin that brings blood sugar down within minutes, used in type 1 and some type 2 diabetes.",
+    dosageForm: ["injection"],
+    dosage: "The dose is set individually with the diabetes team and injected just before or at the start of a meal. Never share pens or needles.",
+    interactions: ["Alcohol (raises the risk of low blood sugar)", "Beta blockers (can hide the warning signs of a hypo)", "Other diabetes medicines"],
+    sideEffects: {
+      common: ["Low blood sugar", "Redness or swelling at the injection site", "Weight gain"],
+      serious: ["Severe low blood sugar: confusion, seizure, unconsciousness", "Low potassium"]
+    },
+    contraindications: ["During an episode of low blood sugar"],
+    warnings: ["Always carry fast-acting sugar", "Treat a hypo with 15 g of fast-acting sugar and recheck after 15 minutes", "Someone unconscious with diabetes: call the emergency number and give nothing by mouth"]
+  },
+  {
+    id: "azithromycin",
+    name: "Azithromycin",
+    category: "antibiotic",
+    rx: true,
+    description: "A macrolide antibiotic used for some chest, ear, throat, skin and sexually transmitted infections.",
+    dosageForm: ["tablet", "capsule", "liquid"],
+    dosage: "A common adult course: 500 mg once a day for 3 days, or 500 mg on day 1 then 250 mg on days 2-5. Other infections use other doses.",
+    interactions: ["Antacids with aluminium or magnesium: take apart", "Medicines that affect heart rhythm (QT interval)", "Warfarin"],
+    sideEffects: {
+      common: ["Diarrhoea", "Nausea", "Stomach pain"],
+      serious: ["Irregular heartbeat", "Severe or bloody diarrhoea", "Liver problems: yellow skin or eyes", "Severe skin reactions"]
+    },
+    contraindications: ["Allergy to macrolide antibiotics", "Liver problems after taking azithromycin before"],
+    warnings: ["Finish the course as prescribed", "Antibiotics do not work against colds or flu"]
+  },
+  {
+    id: "doxycycline",
+    name: "Doxycycline",
+    category: "antibiotic",
+    rx: true,
+    description: "A tetracycline antibiotic for chest infections, acne, Lyme disease and some travel-related infections.",
+    dosageForm: ["capsule", "tablet"],
+    dosage: "Adults: often 200 mg on day 1, then 100 mg a day; some infections need 100 mg twice a day. Swallow with a full glass of water while sitting or standing.",
+    interactions: ["Antacids, calcium, iron and zinc: take 2-3 hours apart", "Large amounts of milk", "Warfarin", "Isotretinoin"],
+    sideEffects: {
+      common: ["Nausea", "Sunburn more easily", "Stomach upset"],
+      serious: ["Painful swallowing from a sore in the food pipe", "Severe headache with blurred vision", "Severe or bloody diarrhoea"]
+    },
+    contraindications: ["Pregnancy", "Children under 8, except for certain serious infections", "Allergy to tetracycline antibiotics"],
+    warnings: ["Stay upright for 30 minutes after each dose", "Use sun protection"]
+  },
+  {
+    id: "montelukast",
+    name: "Montelukast",
+    category: "respiratory",
+    rx: true,
+    description: "A daily tablet that helps prevent asthma symptoms and eases hay fever.",
+    dosageForm: ["tablet", "chewable_tablet"],
+    dosage: "Adults and teenagers 15 and over: 10 mg once a day in the evening. Children take lower doses.",
+    sideEffects: {
+      common: ["Headache", "Stomach pain", "Upper respiratory infection"],
+      serious: ["Mood or behaviour changes: agitation, bad dreams, depression, thoughts of suicide", "Severe allergic reaction"]
+    },
+    contraindications: ["Known allergy to montelukast"],
+    warnings: ["It does not treat a sudden asthma attack: use the reliever inhaler", "Tell a doctor at once about any change in mood or behaviour"]
+  },
+  {
+    id: "beclometasone",
+    name: "Beclometasone inhaler",
+    genericName: "Beclometasone dipropionate",
+    category: "respiratory",
+    rx: true,
+    description: "A steroid preventer inhaler taken every day to keep the airways calm in asthma.",
+    dosageForm: ["inhaler"],
+    dosage: "Usually 1-2 puffs twice a day; the dose depends on the product and how severe the asthma is.",
+    sideEffects: {
+      common: ["Hoarse voice", "Sore throat", "Thrush in the mouth"],
+      serious: ["Sudden wheeze straight after using it", "Effects on the adrenal glands with long-term high doses"]
+    },
+    contraindications: ["Known allergy to beclometasone"],
+    warnings: ["Rinse your mouth after each use", "It does not relieve an attack: use the reliever inhaler", "Keep using it even when you feel well"]
+  },
+  {
+    id: "sertraline",
+    name: "Sertraline",
+    category: "psychiatric",
+    rx: true,
+    description: "An SSRI antidepressant for depression, anxiety, panic disorder, OCD and PTSD.",
+    dosageForm: ["tablet"],
+    dosage: "Adults: usually 25-50 mg once a day to start, adjusted by the doctor up to 200 mg.",
+    interactions: ["MAO inhibitors: never together, and at least 14 days apart", "Other serotonin medicines: tramadol, triptans, St John's wort", "Blood thinners and NSAIDs (more bleeding)", "Linezolid"],
+    sideEffects: {
+      common: ["Nausea", "Diarrhoea", "Trouble sleeping", "Sweating", "Sexual problems"],
+      serious: ["Thoughts of self-harm, especially under 25 and in the first weeks", "Serotonin syndrome: agitation, fever, muscle twitching", "Unusual bleeding", "Low sodium in older adults: confusion, headache"]
+    },
+    contraindications: ["Taking an MAO inhibitor now or in the last 14 days", "Taking pimozide"],
+    warnings: ["It can take 2-6 weeks to work", "Do not stop suddenly: reduce slowly with your doctor", "If you have thoughts of harming yourself, get help at once"]
+  },
+  {
+    id: "activated-charcoal",
+    name: "Activated charcoal",
+    category: "emergency",
+    rx: false,
+    description: "Binds some swallowed poisons in the gut so less is absorbed. Only useful for certain poisons and only soon after they were swallowed.",
+    dosageForm: ["powder", "liquid"],
+    dosage: "Only on advice from a poison centre or doctor. Adults usually 50 g as a single dose, best within 1 hour of swallowing the poison.",
+    sideEffects: {
+      common: ["Black stools", "Vomiting", "Constipation"],
+      serious: ["Breathing it into the lungs if the person vomits or is drowsy", "Bowel blockage"]
+    },
+    contraindications: ["A drowsy or unconscious person who cannot protect their airway", "Corrosives (acids, alkalis)", "Petrol, kerosene and other hydrocarbons", "Alcohol, iron or lithium poisoning: it does not bind them"],
+    warnings: ["Call the poison centre or emergency number first", "Do not make the person vomit"]
   }
 ];

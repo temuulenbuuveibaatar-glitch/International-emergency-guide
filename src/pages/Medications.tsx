@@ -17,6 +17,10 @@ const categoryFallback: Record<string, string> = {
   diabetes: "Diabetes",
   cholesterol: "Cholesterol",
   corticosteroid: "Steroids",
+  anticoagulant: "Blood thinners",
+  endocrine: "Hormones",
+  psychiatric: "Mental health",
+  dermatological: "Skin",
 };
 
 export default function Medications() {
@@ -61,20 +65,24 @@ export default function Medications() {
         {t("v2.medsLead", "Common medicines: what they are for, usual adult doses, side effects and warnings. Always read the label and follow your doctor or pharmacist.")}
       </p>
 
-      <div className="fade-in sticky top-[72px] z-30 -mx-5 px-5 py-4 mt-8 bg-background/85 backdrop-blur-xl flex flex-wrap gap-2" style={{ "--d": "300ms" } as CSSProperties}>
-        <label className="flex-1 min-w-[220px] flex items-center gap-3 h-12 rounded-full border border-border bg-card px-4 focus-within:border-foreground transition-colors">
+      <div className="fade-in sticky top-[72px] z-30 -mx-5 px-5 pt-4 pb-3 mt-8 bg-background/85 backdrop-blur-xl" style={{ "--d": "300ms" } as CSSProperties}>
+        <label className="flex items-center gap-3 h-12 rounded-full border border-border bg-card px-4 focus-within:border-foreground transition-colors">
           <Search className="w-5 h-5 text-muted-foreground" />
           <span className="sr-only">{t("v2.search", "Search")}</span>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("v2.searchMeds", "Search: paracetamol, ibuprofen…")} className="flex-1 bg-transparent outline-none" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("v2.searchMeds", "Search: paracetamol, ibuprofen…")} className="flex-1 min-w-0 bg-transparent outline-none" />
         </label>
-        <button type="button" aria-pressed={category === "all"} onClick={() => setCategory("all")} className={chip(category === "all")}>
-          {t("medications.allCategories", "All")}
-        </button>
-        {categories.map((c) => (
-          <button key={c} type="button" aria-pressed={category === c} onClick={() => setCategory(c)} className={chip(category === c)}>
-            {catLabel(c)}
+        {/* one scrolling row on phones, wrapped on wider screens */}
+        <div role="group" aria-label={t("v2.filterCategory", "Category")}
+          className="chip-row mt-3 -mx-5 px-5 flex gap-2 overflow-x-auto md:overflow-visible md:flex-wrap md:mx-0 md:px-0 snap-x scroll-px-5 md:scroll-px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <button type="button" aria-pressed={category === "all"} onClick={() => setCategory("all")} className={`${chip(category === "all")} shrink-0 snap-start whitespace-nowrap`}>
+            {t("medications.allCategories", "All")} <span className="tnum opacity-60 ml-1">{medications.length}</span>
           </button>
-        ))}
+          {categories.map((c) => (
+            <button key={c} type="button" aria-pressed={category === c} onClick={() => setCategory(c)} className={`${chip(category === c)} shrink-0 snap-start whitespace-nowrap`}>
+              {catLabel(c)} <span className="tnum opacity-60 ml-1">{medications.filter((m) => m.category === c).length}</span>
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3 mt-4 items-start">

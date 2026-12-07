@@ -1,6 +1,6 @@
 # International Emergency Guide
 
-First aid you can follow when it counts: 35 step-by-step protocols, 20 common medicines, a warning-sign checker, emergency numbers by country, nearby hospitals and fire safety, in eight languages (English, Mongolian, Chinese, Japanese, Russian, Korean, German, Spanish). Works offline once loaded. No account, no tracking.
+First aid you can follow when it counts: 35 step-by-step protocols, 36 common medicines, a warning-sign checker, emergency numbers by country, nearby hospitals and fire safety, in eight languages (English, Mongolian, Chinese, Japanese, Russian, Korean, German, Spanish). Works offline once loaded. No account, no tracking.
 
 Live: https://international-emergency-guide.vercel.app
 

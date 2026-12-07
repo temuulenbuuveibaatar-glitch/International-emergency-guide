@@ -92,3 +92,8 @@ main :is(p, li, dd, dt, h2, h3, h4, a, label) { overflow-wrap: anywhere; hyphens
 .lang-pop { transform-origin: top right; animation: lang-pop 180ms var(--ease-out) both; }
 @keyframes lang-pop { from { opacity: 0; transform: translateY(-6px) scale(0.96); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .lang-pop { animation: none; } }
+
+/* horizontal chip rows fade out at the right edge so it is clear they scroll */
+@media (max-width: 767px) {
+  .chip-row { mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+}
