@@ -148,12 +148,12 @@
     "animalbites2025": "Wundversorgung, Einschätzung des Tollwutrisikos und Infektionsvorbeugung.",
     "fireemergency2025": "RACE-Protokoll (Rescue, Alert, Confine, Extinguish - Retten, Alarmieren, Eindämmen, Löschen) und Evakuierungsabläufe.",
     "firesafetyequipment2025": "Feuerlöscherarten, Sprinkleranlagen und Ausrüstung für die Notfallevakuierung.",
-    "recoveryposition2025": "Die Atemwege freihalten bei jemandem, der nicht reagiert, aber normal atmet",
-    "fainting2025": "Was zu tun ist, wenn jemand sich schwach fühlt oder ohnmächtig geworden ist, und wann eine Ohnmacht ärztlich abgeklärt werden muss",
-    "nosebleed2025": "Nach vorne beugen, den weichen Teil der Nase zusammendrücken und wissen, wann Hilfe nötig ist",
-    "sprainsstrains2025": "Kühlen, Schonen, Stützen und Hochlagern sowie die Anzeichen für einen möglichen Bruch",
-    "frostbite2025": "Sicheres Aufwärmen in warmem Wasser, was man niemals tun darf und wie man die Haut danach schützt",
-    "carbonmonoxide2025": "Alle an die frische Luft bringen, Hilfe rufen und warum jeder Betroffene untersucht werden muss"
+    "recoveryposition2025": "Die Atemwege freihalten bei jemandem, der nicht reagiert, aber normal atmet.",
+    "fainting2025": "Was zu tun ist, wenn jemand sich schwach fühlt oder ohnmächtig geworden ist, und wann eine Ohnmacht ärztlich abgeklärt werden muss.",
+    "nosebleed2025": "Nach vorne beugen, den weichen Teil der Nase zusammendrücken und wissen, wann Hilfe nötig ist.",
+    "sprainsstrains2025": "Kühlen, Schonen, Stützen und Hochlagern sowie die Anzeichen für einen möglichen Bruch.",
+    "frostbite2025": "Sicheres Aufwärmen in warmem Wasser, was man niemals tun darf und wie man die Haut danach schützt.",
+    "carbonmonoxide2025": "Alle an die frische Luft bringen, Hilfe rufen und warum jeder Betroffene untersucht werden muss."
   },
   "common": {
     "back": "Zurück",
@@ -2129,7 +2129,10 @@
     "footNote": "Dieser Leitfaden ergänzt Erste-Hilfe-Kurse und die Anweisungen der Leitstelle, ersetzt sie aber nie. Im Notfall immer zuerst anrufen.",
     "footGuide": "Leitfaden",
     "footSources": "Quellen",
-    "footBuilt": "Erstellt von {{name}}"
+    "footBuilt": "Erstellt von {{name}}",
+    "hospCoverage": "Diese Liste umfasst {{n}} Länder. Überall sonst nutzen Sie „Nächste Notaufnahme“: Sie durchsucht aktuelle Kartendaten in Ihrer Umgebung.",
+    "hospNone": "Für {{country}} sind noch keine Krankenhäuser aufgeführt. Nutzen Sie oben „Nächste Notaufnahme“ oder rufen Sie {{num}} an.",
+    "skip": "Zum Inhalt springen"
   },
   "protocolExtras": {
     "cpr2025": {
@@ -3904,6 +3907,21 @@
     "12h0nv": "Immunsuppressiva je nach Organbeteiligung: Methotrexat, Azathioprin oder Mycophenolat; Mycophenolat oder niedrig dosiertes Cyclophosphamid bei Nieren- oder ZNS-Beteiligung. Belimumab oder Anifrolumab bei aktiver Erkrankung trotz Standardtherapie; bei Lupusnephritis zusätzlich Belimumab oder ein Calcineurin-Inhibitor (z. B. Voclosporin).",
     "1mnctj0": "200-400mg täglich (nicht mehr als 5mg/kg/Tag, bezogen auf das tatsächliche Körpergewicht).",
     "59019c": "Kann die Spiegel von CYP2D6-Substraten erhöhen (z. B. Metoprolol)",
-    "19a5zxa": "Wenn ein Alarm ertönt: hinausgehen, draußen bleiben und die Feuerwehr von draußen anrufen"
+    "19a5zxa": "Wenn ein Alarm ertönt: hinausgehen, draußen bleiben und die Feuerwehr von draußen anrufen",
+    "1ve3ut": "Erhöhte Temperatur bedeutet meist, dass der Körper eine Infektion bekämpft, und bessert sich oft innerhalb weniger Tage.",
+    "101wbhg": "Ruhen Sie sich aus und trinken Sie viel.",
+    "ksrqp3": "Paracetamol oder Ibuprofen können die Beschwerden lindern. Halten Sie sich an die Dosierung auf der Packung.",
+    "obclm0": "Holen Sie noch heute ärztlichen Rat ein, wenn das Fieber länger als 3 Tage anhält, die Person sich sehr krank fühlt oder ein geschwächtes Immunsystem hat, oder wenn ein Baby unter 3 Monaten 38 °C oder mehr hat.",
+    "1lkxytf": "Verwirrt, sehr schläfrig oder schwer zu wecken",
+    "tugbhf": "Ausschlag, der unter einem daraufgedrückten Glas nicht verblasst",
+    "174rgpg": "Steifer Nacken oder Schmerzen beim Blick in helles Licht",
+    "ueict6": "Atemnot oder blaue, graue, blasse oder fleckige Haut oder Lippen",
+    "1uh8zhb": "Ein Krampfanfall",
+    "5876co": "Die meisten Kopfschmerzen sind harmlos und bessern sich mit Ruhe, Flüssigkeit und einfachen Schmerzmitteln.",
+    "19bb25i": "Ruhen Sie sich aus, trinken Sie etwas und nehmen Sie Paracetamol oder Ibuprofen. Halten Sie sich an die Dosierung auf der Packung.",
+    "12atcgo": "Holen Sie noch heute ärztlichen Rat ein, wenn die Kopfschmerzen immer schlimmer werden, sich mit Schmerzmitteln nicht bessern, mit Erbrechen einhergehen oder immer wiederkommen.",
+    "1q897db": "Plötzliche, heftige Kopfschmerzen, die schlimmsten überhaupt",
+    "6bed0h": "Schwäche, Verwirrtheit, verwaschene Sprache oder Sehverlust",
+    "14ip1a1": "Steifer Nacken, Fieber oder ein Ausschlag, der nicht verblasst"
   }
 }

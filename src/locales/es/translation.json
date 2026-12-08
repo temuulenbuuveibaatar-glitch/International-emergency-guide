@@ -148,12 +148,12 @@
     "animalbites2025": "Cuidado de la herida, evaluación del riesgo de rabia y prevención de infecciones.",
     "fireemergency2025": "Protocolo RACE (Rescue, Alert, Confine, Extinguish: rescatar, alertar, confinar, extinguir) y procedimientos de evacuación.",
     "firesafetyequipment2025": "Tipos de extintores, sistemas de rociadores y equipos de evacuación de emergencia.",
-    "recoveryposition2025": "Mantener abierta la vía aérea de alguien que no responde pero respira con normalidad",
-    "fainting2025": "Qué hacer cuando alguien se siente a punto de desmayarse o se ha desmayado, y cuándo un desmayo necesita un médico",
-    "nosebleed2025": "Inclinarse hacia adelante, apretar la parte blanda de la nariz y saber cuándo pedir ayuda",
-    "sprainsstrains2025": "Frío, reposo, sujeción y elevación de la extremidad, y las señales de que puede ser una fractura",
-    "frostbite2025": "Recalentamiento seguro en agua tibia, lo que nunca se debe hacer y cómo proteger la piel después",
-    "carbonmonoxide2025": "Llevar a todos al aire libre, pedir ayuda y por qué toda persona expuesta necesita una revisión"
+    "recoveryposition2025": "Mantener abierta la vía aérea de alguien que no responde pero respira con normalidad.",
+    "fainting2025": "Qué hacer cuando alguien se siente a punto de desmayarse o se ha desmayado, y cuándo un desmayo necesita un médico.",
+    "nosebleed2025": "Inclinarse hacia adelante, apretar la parte blanda de la nariz y saber cuándo pedir ayuda.",
+    "sprainsstrains2025": "Frío, reposo, sujeción y elevación de la extremidad, y las señales de que puede ser una fractura.",
+    "frostbite2025": "Recalentamiento seguro en agua tibia, lo que nunca se debe hacer y cómo proteger la piel después.",
+    "carbonmonoxide2025": "Llevar a todos al aire libre, pedir ayuda y por qué toda persona expuesta necesita una revisión."
   },
   "common": {
     "back": "Volver",
@@ -2129,7 +2129,10 @@
     "footNote": "Esta guía complementa, y nunca sustituye, la formación en primeros auxilios ni las instrucciones del operador de emergencias. En una emergencia, llame siempre primero.",
     "footGuide": "Guía",
     "footSources": "Fuentes",
-    "footBuilt": "Creado por {{name}}"
+    "footBuilt": "Creado por {{name}}",
+    "hospCoverage": "Esta lista abarca {{n}} países. En cualquier otro lugar, use «Urgencias más cercanas»: busca en datos de mapas en tiempo real a su alrededor.",
+    "hospNone": "Todavía no hay hospitales en la lista para {{country}}. Use «Urgencias más cercanas» arriba o llame al {{num}}.",
+    "skip": "Saltar al contenido"
   },
   "protocolExtras": {
     "cpr2025": {
@@ -3904,6 +3907,21 @@
     "12h0nv": "Inmunosupresores según la afectación orgánica: metotrexato, azatioprina o micofenolato; micofenolato o ciclofosfamida a dosis bajas en la afectación renal o del SNC. Belimumab o anifrolumab para la enfermedad activa a pesar del tratamiento estándar; belimumab o un inhibidor de la calcineurina (p. ej., voclosporina) añadidos en la nefritis lúpica.",
     "1mnctj0": "200-400mg al día (sin superar 5mg/kg/día según el peso corporal real).",
     "59019c": "Puede aumentar los niveles de los sustratos del CYP2D6 (p. ej., metoprolol)",
-    "19a5zxa": "Cuando suene una alarma, salga, permanezca fuera y llame a los bomberos desde el exterior"
+    "19a5zxa": "Cuando suene una alarma, salga, permanezca fuera y llame a los bomberos desde el exterior",
+    "1ve3ut": "La temperatura elevada suele indicar que el cuerpo está combatiendo una infección y a menudo mejora en pocos días.",
+    "101wbhg": "Descanse y beba abundante líquido.",
+    "ksrqp3": "El paracetamol o el ibuprofeno pueden aliviar las molestias. Siga la dosis indicada en el envase.",
+    "obclm0": "Busque consejo médico hoy mismo si la fiebre dura más de 3 días, la persona se encuentra muy mal o tiene las defensas bajas, o si es un bebé menor de 3 meses con una temperatura de 38 °C o más.",
+    "1lkxytf": "Confusión, mucha somnolencia o dificultad para despertarse",
+    "tugbhf": "Erupción que no desaparece al presionar un vaso sobre ella",
+    "174rgpg": "Rigidez de cuello, o dolor al mirar luces brillantes",
+    "ueict6": "Dificultad para respirar, o piel o labios azulados, grises, pálidos o con manchas",
+    "1uh8zhb": "Una convulsión",
+    "5876co": "La mayoría de los dolores de cabeza no son graves y mejoran con descanso, líquidos y analgésicos comunes.",
+    "19bb25i": "Descanse, beba líquidos y pruebe con paracetamol o ibuprofeno. Siga la dosis indicada en el envase.",
+    "12atcgo": "Busque consejo médico hoy mismo si empeora cada vez más, no mejora con analgésicos, se acompaña de vómitos o reaparece una y otra vez.",
+    "1q897db": "Dolor de cabeza repentino e intenso, el peor de su vida",
+    "6bed0h": "Debilidad, confusión, habla arrastrada o pérdida de visión",
+    "14ip1a1": "Rigidez de cuello, fiebre o una erupción que no desaparece"
   }
 }

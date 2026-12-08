@@ -148,12 +148,12 @@
     "animalbites2025": "Wound care, rabies risk assessment, and infection prevention.",
     "fireemergency2025": "RACE protocol (Rescue, Alert, Confine, Extinguish) and evacuation procedures.",
     "firesafetyequipment2025": "Fire extinguisher types, sprinkler systems, and emergency evacuation equipment.",
-    "recoveryposition2025": "Keep the airway open for someone who is not responding but is breathing normally",
-    "fainting2025": "What to do when someone feels faint or has fainted, and when fainting needs a doctor",
-    "nosebleed2025": "Lean forward, pinch the soft part of the nose, and know when to get help",
-    "sprainsstrains2025": "Cold, rest, support and raising the limb, and the signs that it may be a fracture",
-    "frostbite2025": "Safe rewarming in warm water, what never to do, and protecting the skin afterwards",
-    "carbonmonoxide2025": "Get everyone into fresh air, call for help, and why everyone exposed needs a check"
+    "recoveryposition2025": "Keep the airway open for someone who is not responding but is breathing normally.",
+    "fainting2025": "What to do when someone feels faint or has fainted, and when fainting needs a doctor.",
+    "nosebleed2025": "Lean forward, pinch the soft part of the nose, and know when to get help.",
+    "sprainsstrains2025": "Cold, rest, support and raising the limb, and the signs that it may be a fracture.",
+    "frostbite2025": "Safe rewarming in warm water, what never to do, and protecting the skin afterwards.",
+    "carbonmonoxide2025": "Get everyone into fresh air, call for help, and why everyone exposed needs a check."
   },
   "common": {
     "back": "Back",
@@ -2129,7 +2129,10 @@
     "footNote": "This guide supports, and never replaces, first-aid training or the instructions of the emergency dispatcher. In an emergency, always call first.",
     "footGuide": "Guide",
     "footSources": "Sources",
-    "footBuilt": "Built by {{name}}"
+    "footBuilt": "Built by {{name}}",
+    "hospCoverage": "This list covers {{n}} countries. Anywhere else, use Nearest emergency room: it searches live map data around you.",
+    "hospNone": "No hospitals listed for {{country}} yet. Use Nearest emergency room above, or call {{num}}.",
+    "skip": "Skip to content"
   },
   "protocolExtras": {
     "cpr2025": {

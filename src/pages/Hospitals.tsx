@@ -1,6 +1,6 @@
 import { useMemo, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
-import { useTx } from "@/lib/tx";
+import { useTx, useCountryName } from "@/lib/tx";
 import { Search, LocateFixed, Navigation, Phone, Globe, MapPinned, Clock } from "lucide-react";
 import { hospitals, type Hospital } from "@/data/hospitals";
 import { useCountry } from "@/data/emergencyNumbers";
@@ -19,6 +19,7 @@ export default function Hospitals() {
   const { t } = useTranslation();
   const tx = useTx();
   const here = useCountry();
+  const cname = useCountryName();
   const [q, setQ] = useState("");
   const [country, setCountryFilter] = useState("all");
   const [me, setMe] = useState<{ lat: number; lng: number } | null>(null);
@@ -73,6 +74,15 @@ export default function Hospitals() {
           </span>
         </button>
       </div>
+
+      {!countryNames.includes(here.name) && here.code !== "eu" && (
+        <p role="status" className="mt-4 rounded-2xl border border-primary/40 bg-primary/5 p-4 text-sm font-medium">
+          {t("v2.hospNone", { country: cname(here), num: here.nums[0].number, defaultValue: "No hospitals listed for {{country}} yet. Use Nearest emergency room above, or call {{num}}." })}
+        </p>
+      )}
+      <p className="mt-4 text-sm text-muted-foreground max-w-2xl">
+        {t("v2.hospCoverage", { n: countryNames.length, defaultValue: "This list covers {{n}} countries. Anywhere else, use Nearest emergency room: it searches live map data around you." })}
+      </p>
 
       <div className="sticky top-[72px] z-30 -mx-5 px-5 py-4 mt-6 bg-background/85 backdrop-blur-xl flex flex-wrap gap-2">
         <label className="flex-1 min-w-[220px] flex items-center gap-3 h-12 rounded-full border border-border bg-card px-4 focus-within:border-foreground transition-colors">

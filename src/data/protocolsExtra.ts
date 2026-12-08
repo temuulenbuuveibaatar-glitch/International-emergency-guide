@@ -6,12 +6,12 @@ import { BedSingle, Footprints, MountainSnow, CloudFog, PersonStanding, Droplets
 export type ExtraStep = { title: string; description: string; important: boolean; duration: string; tips: string[] };
 
 export const extraProtocols = [
-  { id: "recovery-position-2025", title: "Unresponsive but Breathing (Recovery Position)", description: "Keep the airway open for someone who is not responding but is breathing normally", category: "critical", estimatedTime: "1-2 minutes" },
-  { id: "fainting-2025", title: "Fainting", description: "What to do when someone feels faint or has fainted, and when fainting needs a doctor", category: "neurological", estimatedTime: "5-10 minutes" },
-  { id: "nosebleed-2025", title: "Nosebleed", description: "Lean forward, pinch the soft part of the nose, and know when to get help", category: "trauma", estimatedTime: "10-20 minutes" },
-  { id: "sprains-strains-2025", title: "Sprains and Strains", description: "Cold, rest, support and raising the limb, and the signs that it may be a fracture", category: "orthopedic", estimatedTime: "20 minutes" },
-  { id: "frostbite-2025", title: "Frostbite", description: "Safe rewarming in warm water, what never to do, and protecting the skin afterwards", category: "environmental", estimatedTime: "30-60 minutes" },
-  { id: "carbon-monoxide-2025", title: "Carbon Monoxide Poisoning", description: "Get everyone into fresh air, call for help, and why everyone exposed needs a check", category: "toxicological", estimatedTime: "Until EMS arrives" },
+  { id: "recovery-position-2025", title: "Unresponsive but Breathing (Recovery Position)", description: "Keep the airway open for someone who is not responding but is breathing normally.", category: "critical", estimatedTime: "1-2 minutes" },
+  { id: "fainting-2025", title: "Fainting", description: "What to do when someone feels faint or has fainted, and when fainting needs a doctor.", category: "neurological", estimatedTime: "5-10 minutes" },
+  { id: "nosebleed-2025", title: "Nosebleed", description: "Lean forward, pinch the soft part of the nose, and know when to get help.", category: "trauma", estimatedTime: "10-20 minutes" },
+  { id: "sprains-strains-2025", title: "Sprains and Strains", description: "Cold, rest, support and raising the limb, and the signs that it may be a fracture.", category: "orthopedic", estimatedTime: "20 minutes" },
+  { id: "frostbite-2025", title: "Frostbite", description: "Safe rewarming in warm water, what never to do, and protecting the skin afterwards.", category: "environmental", estimatedTime: "30-60 minutes" },
+  { id: "carbon-monoxide-2025", title: "Carbon Monoxide Poisoning", description: "Get everyone into fresh air, call for help, and why everyone exposed needs a check.", category: "toxicological", estimatedTime: "Until EMS arrives" },
 ];
 
 export const extraMeta: Record<string, { icon: LucideIcon; urgent: boolean }> = {

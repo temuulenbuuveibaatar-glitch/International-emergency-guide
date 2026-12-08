@@ -87,11 +87,12 @@ function Hero() {
 }
 
 function Ticker() {
+  const { t } = useTranslation();
   const [paused, setPaused] = useState(false);
   const cname = useCountryName();
   const items = countries.filter((c) => c.code !== "eu").map((c) => `${cname(c)} ${c.nums[0].number}`);
   return (
-    <section aria-label="Emergency numbers around the world" className="border-y border-border py-5 relative">
+    <section aria-label={t("nav.contacts", "Emergency numbers")} className="border-y border-border py-5 relative">
       <div className="marquee" data-paused={paused}>
         {[0, 1].map((k) => (
           <div key={k} className="marquee-track" aria-hidden={k === 1}>

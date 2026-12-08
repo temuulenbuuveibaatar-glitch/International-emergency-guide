@@ -132,9 +132,10 @@ function LanguageSelect({ inline = false }: { inline?: boolean }) {
 }
 
 function ThemeToggle() {
+  const { t } = useTranslation();
   const { isDarkMode, toggleDarkMode } = useAccessibility();
   return (
-    <button type="button" onClick={toggleDarkMode} aria-label={isDarkMode ? "Light mode" : "Dark mode"}
+    <button type="button" onClick={toggleDarkMode} aria-label={isDarkMode ? t("accessibility.lightMode", "Light mode") : t("accessibility.darkMode", "Dark mode")}
       className="press grid place-items-center w-11 h-11 rounded-full border border-border bg-card/60">
       {isDarkMode ? <Sun className="w-[18px] h-[18px]" /> : <Moon className="w-[18px] h-[18px]" />}
     </button>
@@ -266,6 +267,7 @@ function Footer() {
 }
 
 export default function Layout({ children }: { children: ReactNode }) {
+  const { t } = useTranslation();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const on = () => setScrolled(scrollY > 12);
@@ -277,7 +279,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-foreground focus:text-background focus:px-4 focus:py-2 focus:rounded-full">Skip to content</a>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-foreground focus:text-background focus:px-4 focus:py-2 focus:rounded-full">{t("v2.skip")}</a>
       <header className={`sticky top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-300 border-b ${scrolled ? "bg-background/80 backdrop-blur-xl border-border" : "border-transparent"}`}>
         <div className="container mx-auto px-5 h-[72px] flex items-center justify-between gap-4">
           <Link href="/" transition className="flex items-center gap-3 shrink-0">
